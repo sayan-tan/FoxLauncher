@@ -76,7 +76,7 @@ import com.android.launcher3.views.ScrimView;
 
 import com.google.android.msdl.data.model.MSDLToken;
 
-import app.murinelauncher.graphics.WorkspaceBlurUtils;
+import app.pixelhome.graphics.WorkspaceBlurUtils;
 
 /**
  * Handles AllApps view transition.

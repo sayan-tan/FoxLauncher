@@ -106,7 +106,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-import app.murinelauncher.graphics.WorkspaceBlurUtils;
+import app.pixelhome.graphics.WorkspaceBlurUtils;
 
 /**
  * All apps container view with search support for use in a dragging activity.

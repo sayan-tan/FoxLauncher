@@ -52,21 +52,25 @@ public class SettingsActivity extends FragmentActivity
     // Intent extra to indicate the pref-key of the root screen when opening the settings activity
     public static final String EXTRA_FRAGMENT_ROOT_KEY = ARG_PREFERENCE_ROOT;
 
+    private String mAppliedFontKey;
+
     @Override
     protected void attachBaseContext(android.content.Context base) {
-        super.attachBaseContext(app.murinelauncher.theme.ThemeOverride.applyTheme(base));
+        super.attachBaseContext(app.pixelhome.theme.ThemeOverride.applyTheme(base));
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        if (app.murinelauncher.theme.ThemeOverride.isThemeStale(this)) {
+        if (app.pixelhome.theme.ThemeOverride.isThemeStale(this)
+                || app.pixelhome.theme.FontOverride.isFontStale(this, mAppliedFontKey)) {
             getWindow().getDecorView().post(this::recreate);
         }
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        mAppliedFontKey = app.pixelhome.theme.FontOverride.applyFontOverlay(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.settings_activity);
 

@@ -21,8 +21,8 @@ import android.content.res.Configuration;
 
 import org.lsposed.hiddenapibypass.HiddenApiBypass;
 
-import app.murinelauncher.icons.IconPackManager;
-import app.murinelauncher.theme.ThemeOverride;
+import app.pixelhome.icons.IconPackManager;
+import app.pixelhome.theme.ThemeOverride;
 
 import com.android.launcher3.dagger.DaggerLauncherAppComponent;
 import com.android.launcher3.dagger.LauncherAppComponent;
@@ -48,15 +48,15 @@ public class LauncherApplication extends Application {
     public void onCreate() {
         super.onCreate();
         // Only checks if a backup is staged, does nothing otherwise
-        app.murinelauncher.backup.BackupHelper.INSTANCE.applyStagedRestoreIfNeeded(this);
-        app.murinelauncher.icons.IconPackProgress.install(this);
+        app.pixelhome.backup.BackupHelper.INSTANCE.applyStagedRestoreIfNeeded(this);
+        app.pixelhome.icons.IconPackProgress.install(this);
         com.android.launcher3.icons.cache.IconCacheUpdateHandler.setOnIconsDrained(
-                app.murinelauncher.icons.IconPackProgress::finish);
+                app.pixelhome.icons.IconPackProgress::finish);
         mNightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
 
         com.zxy.recovery.core.Recovery.getInstance()
                 .debug(true)
-                .showDevEmail("alesimula@murinelauncher.app", true)
+                .showDevEmail("alesimula@pixelhomelauncher.app", true)
                 .recoverInBackground(false)
                 .recoverStack(true)
                 .mainPage(Launcher.class)
@@ -66,7 +66,7 @@ public class LauncherApplication extends Application {
                 //.skip(TestActivity.class)
                 .init(this);
 
-        app.murinelauncher.theme.ThemeOverride.syncNightMode(this);
+        app.pixelhome.theme.ThemeOverride.syncNightMode(this);
         MainProcessInitializer.initialize(this);
     }
 
