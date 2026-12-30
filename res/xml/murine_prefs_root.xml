@@ -19,35 +19,57 @@
     xmlns:launcher="http://schemas.android.com/apk/res-auto"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <Preference
-        android:icon="@drawable/ic_settings_general"
-        android:title="@string/pref_category_general_title"
-        android:summary="@string/pref_category_general_desc"
-        android:fragment="app.murinelauncher.settings.SettingsGeneralFragment"/>
-    <Preference
-        android:icon="@drawable/ic_settings_icons"
-        android:title="@string/pref_category_icons_title"
-        android:summary="@string/pref_category_icons_desc"
-        android:fragment="app.murinelauncher.settings.SettingsIconsFragment"/>
-    <Preference
-        android:icon="@drawable/ic_settings_home"
-        android:title="@string/pref_category_home_title"
-        android:summary="@string/pref_category_home_desc"
-        android:fragment="app.murinelauncher.settings.SettingsHomeFragment"/>
-    <Preference
-        android:icon="@drawable/ic_settings_drawer"
-        android:title="@string/pref_category_drawer_title"
-        android:summary="@string/pref_category_drawer_desc"
-        android:fragment="app.murinelauncher.settings.SettingsDrawerFragment"/>
-    <Preference
-        android:icon="@drawable/ic_settings_qsb"
-        android:title="@string/pref_category_qsb_title"
-        android:summary="@string/pref_category_qsb_desc"
-        android:fragment="app.murinelauncher.settings.SettingsQsbFragment"/>
-    <Preference
-        android:icon="@drawable/ic_settings_misc"
-        android:title="@string/pref_category_misc_title"
-        android:summary="@string/pref_category_misc_desc"
-        android:fragment="app.murinelauncher.settings.SettingsMiscFragment"/>
+    <app.murinelauncher.widget.WarningCardPreference
+        android:key="pref_default_launcher_banner"
+        android:visible="false"
+        app:cardIcon="@android:drawable/ic_dialog_alert"
+        app:cardText="@string/pref_default_launcher_banner"
+        app:cardBackgroundColor="@color/settingslib_colorBackgroundLevel_medium"
+        app:cardContentColor="@color/settingslib_materialColorOnSurface" />
+
+    <PreferenceCategory android:title="@string/pref_root_section_look_and_feel">
+        <Preference
+            android:key="pref_root_general"
+            android:icon="@drawable/ic_settings_general"
+            android:title="@string/pref_category_general_title"
+            android:summary="@string/pref_category_general_desc"
+            android:fragment="app.murinelauncher.settings.SettingsGeneralFragment"/>
+        <Preference
+            android:key="pref_root_icons"
+            android:icon="@drawable/ic_settings_icons"
+            android:title="@string/pref_category_icons_title"
+            android:summary="@string/pref_category_icons_desc"
+            android:fragment="app.murinelauncher.settings.SettingsIconsFragment"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_root_section_workspace">
+        <Preference
+            android:key="pref_root_home"
+            android:icon="@drawable/ic_settings_home"
+            android:title="@string/pref_category_home_title"
+            android:summary="@string/pref_category_home_desc"
+            android:fragment="app.murinelauncher.settings.SettingsHomeFragment"/>
+        <Preference
+            android:key="pref_root_drawer"
+            android:icon="@drawable/ic_settings_drawer"
+            android:title="@string/pref_category_drawer_title"
+            android:summary="@string/pref_category_drawer_desc"
+            android:fragment="app.murinelauncher.settings.SettingsDrawerFragment"/>
+        <Preference
+            android:key="pref_root_qsb"
+            android:icon="@drawable/ic_settings_qsb"
+            android:title="@string/pref_category_qsb_title"
+            android:summary="@string/pref_category_qsb_desc"
+            android:fragment="app.murinelauncher.settings.SettingsQsbFragment"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_root_section_system">
+        <Preference
+            android:key="pref_root_misc"
+            android:icon="@drawable/ic_settings_misc"
+            android:title="@string/pref_category_misc_title"
+            android:summary="@string/pref_category_misc_desc"
+            android:fragment="app.murinelauncher.settings.SettingsMiscFragment"/>
+    </PreferenceCategory>
 
 </androidx.preference.PreferenceScreen>

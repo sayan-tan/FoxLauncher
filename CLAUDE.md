@@ -6,7 +6,7 @@
 **Base Version**: android16-s2-release (based on Android 16, but supports Android 13+)
 **Repository**: https://android.googlesource.com/platform/packages/apps/Launcher3/
 **Language**: Mixed Java and Kotlin
-**Build System**: Gradle (8.13.1) + Android.bp (Soong) for AOSP integration
+**Build System**: Gradle (application plugin from version catalog)
 **Package**: `com.android.launcher3`
 
 ### Purpose
@@ -28,8 +28,6 @@ Launcher3Aosp13/
 ├── quickstep/                    # Quickstep (recents) implementation
 ├── src_no_quickstep/            # Fallback when Quickstep is disabled
 ├── src_plugins/                 # Plugin interfaces
-├── src_build_config/            # Build configuration sources
-├── src_ui_overrides/            # UI override sources (without Quickstep)
 ├── res/                         # Main resources
 ├── tests/                       # Test suite
 │   ├── src/                     # Test sources
@@ -44,16 +42,12 @@ Launcher3Aosp13/
 │   ├── msdllib/                 # MSDL (Multi-Sensory Design Language) module
 │   ├── flagslib/                # Feature flags module
 │   ├── hidden-api/              # Hidden API stubs module
-│   ├── SettingsLib/             # Partial SettingsLib port (11 preference modules)
+│   ├── SettingsLib/             # Partial SettingsLib port (widget prefs + theme)
 │   ├── compatLib/               # Per-API-level compat shims (VQ..VBaklava)
-│   ├── systemUIPluginCore/      # SystemUI plugin core
-│   └── androidx-lib/            # AndroidX overrides
-├── compose/                     # Jetpack Compose integration
+│   └── systemUIPluginCore/      # SystemUI plugin core
 ├── protos/                      # Protocol buffer definitions
-├── prebuilts/                   # Prebuilt JAR dependencies
+├── prebuilts/                   # Prebuilt JAR dependencies (Quickstep / Go variants)
 ├── tools/                       # Build and development tools
-├── checks/                      # Lint checks
-├── Android.bp                   # AOSP build configuration
 ├── build.gradle                 # Gradle build configuration
 └── settings.gradle              # Gradle module settings
 ```
@@ -267,7 +261,6 @@ The project uses Protocol Buffers for data serialization:
 
 #### Proto Files
 - `protos/*.proto` - Main proto definitions
-- `protos_overrides/*.proto` - Override definitions
 - `quickstep/protos_overrides/*.proto` - Quickstep-specific protos
 
 #### Generated Code
@@ -429,18 +422,9 @@ Located in `src_plugins/`:
 - Launcher listens for plugin implementations
 - Allows customization without modifying core code
 
-### 8. Compose Integration
-
-Optional Jetpack Compose support:
-- Enabled via `release_enable_compose_in_launcher` flag
-- Facades in `compose/facade/`
-- Features in `compose/features/`
-- Disabled by default for stability
-
 ## Important Files to Know
 
 ### Configuration Files
-- `Android.bp` - AOSP build configuration (Soong)
 - `build.gradle` - Gradle build configuration
 - `settings.gradle` - Module configuration
 - `gradle.properties` - Gradle properties and versions

@@ -71,6 +71,20 @@
             android:summary="@string/pref_drawer_search_autofocus_summary"
             android:persistent="true"
             android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_app_info_sheet"
+            android:title="@string/pref_app_info_sheet_title"
+            android:summaryOn="@string/pref_app_info_sheet_summary_on"
+            android:summaryOff="@string/pref_app_info_sheet_summary_off"
+            android:defaultValue="true" />
+
+        <Preference
+            android:key="pref_hidden_apps"
+            android:icon="@drawable/ic_settings_hidden_apps"
+            android:title="@string/pref_category_hidden_apps_title"
+            android:summary="@string/pref_category_hidden_apps_summary"
+            android:fragment="app.murinelauncher.settings.SettingsHiddenAppsFragment" />
     </PreferenceCategory>
 
 </androidx.preference.PreferenceScreen>

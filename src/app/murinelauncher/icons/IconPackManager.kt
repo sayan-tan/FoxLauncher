@@ -51,7 +51,7 @@ import kotlin.text.clear
  * checked before the global pack in [getIconForComponent].
  */
 object IconPackManager {
-    const val PREFS_DB_ICON_OVERRIDE = "app.murinelauncher.ICON_OVERRIDE_DATABASE"
+    const val PREFS_DB_ICON_OVERRIDE = "app.pixelhome.ICON_OVERRIDE_DATABASE"
     const val PREF_ICON_PACK = "pref_icon_pack"
     const val PREF_ICON_PACK_SYSTEM_ONLY = "pref_icon_pack_system_only"
     const val PREF_ICON_PACK_IGNORE_SHAPE = "pref_icon_pack_ignore_shape"
