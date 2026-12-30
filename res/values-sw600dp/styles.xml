@@ -16,7 +16,7 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
     <style name="CellStyleDefault">
-        <item name="iconDrawablePadding">7dp</item>
+        <item name="iconDrawablePadding">4dp</item>
     </style>
     <style name="DropTargetButton" parent="DropTargetButtonBase">
         <item name="android:fontFamily" android:featureFlag="com.android.launcher3.gsf_res">variable-title-large</item>
