@@ -254,6 +254,7 @@ class GlanceView(context: Context, attrs: AttributeSet?) : FrameLayout(context, 
         FontOverride.applyTypeface(temperature)
         date.setTextColor(textColor)
         date.applyShadow(large = true)
+        weatherIcon.imageTintList = ColorStateList.valueOf(textColor)
         temperature.applyShadow()
         divider.setBackgroundColor(ColorUtils.setAlphaComponent(textColor, 0x33))
         temperature.setTextColor(color(if (light) android.R.color.system_accent1_700 else android.R.color.system_accent1_100,

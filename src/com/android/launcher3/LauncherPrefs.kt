@@ -450,6 +450,26 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
         @JvmField
         val GLANCE_THEME = backedUpItem(SettingsGlanceFragment.THEME, SettingsGlanceFragment.THEME_DEFAULT)
         @JvmField
+        val GLANCE_WEATHER = backedUpItem(SettingsGlanceFragment.WEATHER, true)
+        @JvmField
+        val GLANCE_WEATHER_CITY = backedUpItem(SettingsGlanceFragment.WEATHER_CITY, "")
+        @JvmField
+        val GLANCE_WEATHER_LAT = backedUpItem(SettingsGlanceFragment.WEATHER_LAT, "")
+        @JvmField
+        val GLANCE_WEATHER_LON = backedUpItem(SettingsGlanceFragment.WEATHER_LON, "")
+        @JvmField
+        val GLANCE_WEATHER_UNIT = backedUpItem(SettingsGlanceFragment.WEATHER_UNIT, SettingsGlanceFragment.UNIT_CELSIUS)
+        @JvmField
+        val GLANCE_WEATHER_REFRESH_MINUTES = backedUpItem(SettingsGlanceFragment.WEATHER_REFRESH, 60)
+        @JvmField
+        val GLANCE_WEATHER_CACHE_TEMP = nonRestorableItem("glance_weather_cache_temp", "")
+        @JvmField
+        val GLANCE_WEATHER_CACHE_CODE = nonRestorableItem("glance_weather_cache_code", -1)
+        @JvmField
+        val GLANCE_WEATHER_CACHE_DAY = nonRestorableItem("glance_weather_cache_day", true)
+        @JvmField
+        val GLANCE_WEATHER_CACHE_TIME = nonRestorableItem("glance_weather_cache_time", 0L)
+        @JvmField
         val CLOCK_ALIGNMENT = backedUpItem(SettingsClockFragment.ALIGNMENT, 0)
         @JvmField
         val CLOCK_OPEN_APP = backedUpItem(SettingsClockFragment.OPEN_APP, true)
