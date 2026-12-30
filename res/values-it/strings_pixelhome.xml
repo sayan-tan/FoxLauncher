@@ -88,6 +88,9 @@
     <string name="pref_drawer_search_autofocus_title">Ricerca automatica</string>
     <string name="pref_drawer_search_autofocus_summary">Apri la tastiera all’apertura del cassetto app</string>
 
+    <string name="pref_font_title">Carattere</string>
+    <string name="pref_font_system_default">Predefinito di sistema</string>
+
     <string name="pref_blur_preview_title">Sfocatura modalità anteprima</string>
     <string name="pref_blur_preview_desc">Sfoca lo sfondo durante il trascinamento di icone e widget</string>
     <string name="pref_app_info_sheet_title">Pannello info app</string>

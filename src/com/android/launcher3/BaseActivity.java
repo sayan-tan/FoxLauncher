@@ -181,6 +181,7 @@ public abstract class BaseActivity extends FragmentActivity implements ActivityC
             {new RunnableList(), new RunnableList(), new RunnableList(), new RunnableList()};
 
     private ActionMode mCurrentActionMode;
+    private String mAppliedFontKey;
 
     @Override
     protected void attachBaseContext(android.content.Context base) {
@@ -231,6 +232,7 @@ public abstract class BaseActivity extends FragmentActivity implements ActivityC
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        mAppliedFontKey = app.pixelhome.theme.FontOverride.applyFontOverlay(this);
         super.onCreate(savedInstanceState);
         registerBackDispatcher();
         DisplayController.INSTANCE.get(this).addChangeListener(this);
@@ -241,7 +243,8 @@ public abstract class BaseActivity extends FragmentActivity implements ActivityC
         addActivityFlags(ACTIVITY_STATE_STARTED);
         super.onStart();
         mEventCallbacks[EVENT_STARTED].executeAllAndClear();
-        if (app.pixelhome.theme.ThemeOverride.isThemeStale(this)) {
+        if (app.pixelhome.theme.ThemeOverride.isThemeStale(this)
+                || app.pixelhome.theme.FontOverride.isFontStale(this, mAppliedFontKey)) {
             getWindow().getDecorView().post(this::recreate);
         }
     }

@@ -6,7 +6,9 @@ import androidx.preference.SwitchPreferenceCompat
 import app.pixelhome.graphics.WorkspaceBlurUtils
 import app.pixelhome.settings.common.AbstractSettingsFragment
 import app.pixelhome.icons.IconPackManager
+import app.pixelhome.theme.FontOverride
 import app.pixelhome.theme.ThemeOverride
+import app.pixelhome.widget.radio.RadioGroupPreference
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
@@ -17,6 +19,7 @@ public final class SettingsGeneralFragment: AbstractSettingsFragment() {
 
     companion object {
         const val LAUNCHER_THEME_DAY_NIGHT: String = "pref_launcher_theme_day_night"
+        const val LAUNCHER_FONT: String = FontOverride.PREF_KEY
         const val BLUR_PREVIEW: String = "pref_blur_preview"
         const val BLUR_WARNING: String = "pref_blur_warning"
         const val APP_INFO_SHEET: String = "pref_app_info_sheet"
@@ -62,6 +65,16 @@ public final class SettingsGeneralFragment: AbstractSettingsFragment() {
                         tryRecreateActivity()
                         Log.d("Settings.Theme", "Selected UI theme: $selectedIndex")
                     }
+                }
+                return true
+            }
+            LAUNCHER_FONT -> {
+                preference as RadioGroupPreference
+                preference.asList(FontOverride.LauncherFont.entries) { it.key }.apply {
+                    setDefaultValue(FontOverride.LauncherFont.SYSTEM)
+                    setTextProvider { ctx, font -> FontOverride.styledLabel(ctx, font) }
+                    setSummaryProvider { ctx, font -> font.label(ctx) }
+                    setOnSelected { tryRecreateActivity() }
                 }
                 return true
             }

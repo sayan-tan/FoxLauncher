@@ -287,6 +287,7 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
 
     public BubbleTextView(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
+        app.pixelhome.theme.FontOverride.applyTypeface(this);
         mActivity = ActivityContext.lookupContext(context);
         //FastBitmapDrawable.setFlagHoverEnabled(enableCursorHoverStates());
         mMinimizedStateDescription = getContext().getString(

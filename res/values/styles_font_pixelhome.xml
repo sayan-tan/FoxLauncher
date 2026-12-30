@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="FontOverlay_GoogleSansFlex">
+        <item name="android:fontFamily">@font/pixelhome_font_google_sans_flex</item>
+        <item name="fontFamily">@font/pixelhome_font_google_sans_flex</item>
+    </style>
+    <style name="FontOverlay_Inter">
+        <item name="android:fontFamily">@font/pixelhome_font_inter</item>
+        <item name="fontFamily">@font/pixelhome_font_inter</item>
+    </style>
+    <style name="FontOverlay_PlusJakartaSans">
+        <item name="android:fontFamily">@font/pixelhome_font_plus_jakarta_sans</item>
+        <item name="fontFamily">@font/pixelhome_font_plus_jakarta_sans</item>
+    </style>
+    <style name="FontOverlay_DmSans">
+        <item name="android:fontFamily">@font/pixelhome_font_dm_sans</item>
+        <item name="fontFamily">@font/pixelhome_font_dm_sans</item>
+    </style>
+    <style name="FontOverlay_Manrope">
+        <item name="android:fontFamily">@font/pixelhome_font_manrope</item>
+        <item name="fontFamily">@font/pixelhome_font_manrope</item>
+    </style>
+    <style name="FontOverlay_SpaceGrotesk">
+        <item name="android:fontFamily">@font/pixelhome_font_space_grotesk</item>
+        <item name="fontFamily">@font/pixelhome_font_space_grotesk</item>
+    </style>
+    <style name="FontOverlay_BricolageGrotesque">
+        <item name="android:fontFamily">@font/pixelhome_font_bricolage_grotesque</item>
+        <item name="fontFamily">@font/pixelhome_font_bricolage_grotesque</item>
+    </style>
+    <style name="FontOverlay_SpaceMono">
+        <item name="android:fontFamily">@font/pixelhome_font_space_mono</item>
+        <item name="fontFamily">@font/pixelhome_font_space_mono</item>
+    </style>
+    <style name="FontOverlay_Nunito">
+        <item name="android:fontFamily">@font/pixelhome_font_nunito</item>
+        <item name="fontFamily">@font/pixelhome_font_nunito</item>
+    </style>
+    <style name="FontOverlay_JetBrainsMono">
+        <item name="android:fontFamily">@font/pixelhome_font_jetbrains_mono</item>
+        <item name="fontFamily">@font/pixelhome_font_jetbrains_mono</item>
+    </style>
+</resources>

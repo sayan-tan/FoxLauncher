@@ -27,6 +27,12 @@
             android:layout_height="12dp" />
     </PreferenceCategory>
 
+    <app.pixelhome.widget.radio.RadioGroupPreference
+        android:key="pref_launcher_font"
+        android:title="@string/pref_font_title"
+        android:persistent="true"
+        app:showPreviewIcon="false" />
+
     <SwitchPreferenceCompat
         android:key="pref_blur_preview"
         android:title="@string/pref_blur_preview_title"
