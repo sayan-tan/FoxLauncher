@@ -1,4 +1,4 @@
-package app.murinelauncher.widget
+package app.pixelhome.widget
 
 import android.app.Activity
 import android.content.Context

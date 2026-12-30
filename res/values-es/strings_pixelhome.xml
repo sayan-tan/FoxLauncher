@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Deslizar hacia abajo para notificaciones</string>
     <string name="pref_swipe_down_notifications_summary">Desliza hacia abajo en la pantalla de inicio para expandir las notificaciones</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Buscar…</string>
-    <string name="murine_search_hint_provider">Buscar con %1$s</string>
-    <string name="murine_search_hint_generic">Buscar en la web</string>
-    <string name="murine_search_button_desc">Buscar</string>
-    <string name="murine_voice_search_desc">Búsqueda por voz</string>
-    <string name="murine_voice_search_prompt">Habla ahora...</string>
-    <string name="murine_lens_desc">Búsqueda visual</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Buscar…</string>
+    <string name="pixelhome_search_hint_provider">Buscar con %1$s</string>
+    <string name="pixelhome_search_hint_generic">Buscar en la web</string>
+    <string name="pixelhome_search_button_desc">Buscar</string>
+    <string name="pixelhome_voice_search_desc">Búsqueda por voz</string>
+    <string name="pixelhome_voice_search_prompt">Habla ahora...</string>
+    <string name="pixelhome_lens_desc">Búsqueda visual</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Mostrar barra de búsqueda</string>
     <string name="pref_qsb_search_provider_title">Proveedor de búsqueda</string>
     <string name="pref_qsb_provider_apps_only">Solo aplicaciones</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Esto eliminará permanentemente todas las búsquedas guardadas.</string>
     <string name="pref_qsb_clear_history_toast">Historial de búsqueda borrado</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Reloj</string>
     <string name="smartspace_mode_disabled">Desactivado</string>
     <string name="pref_smartspace_title">Widget en pantalla principal</string>

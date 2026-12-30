@@ -54,13 +54,13 @@ public class SettingsActivity extends FragmentActivity
 
     @Override
     protected void attachBaseContext(android.content.Context base) {
-        super.attachBaseContext(app.murinelauncher.theme.ThemeOverride.applyTheme(base));
+        super.attachBaseContext(app.pixelhome.theme.ThemeOverride.applyTheme(base));
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        if (app.murinelauncher.theme.ThemeOverride.isThemeStale(this)) {
+        if (app.pixelhome.theme.ThemeOverride.isThemeStale(this)) {
             getWindow().getDecorView().post(this::recreate);
         }
     }

@@ -1,4 +1,4 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.os.Bundle
 import android.os.Handler
@@ -7,10 +7,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
-import app.murinelauncher.icons.IconPackManager
-import app.murinelauncher.icons.IconPackManager.SYSTEM_ICON_PACK_INFO
-import app.murinelauncher.settings.common.AbstractSettingsFragment
-import app.murinelauncher.widget.radio.RadioGroupPreference
+import app.pixelhome.icons.IconPackManager
+import app.pixelhome.icons.IconPackManager.SYSTEM_ICON_PACK_INFO
+import app.pixelhome.settings.common.AbstractSettingsFragment
+import app.pixelhome.widget.radio.RadioGroupPreference
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.R
 import com.android.launcher3.util.DisplayController
@@ -26,7 +26,7 @@ class SettingsIconPackFragment : AbstractSettingsFragment() {
         const val KEY_CLEAR_CUSTOM_ICONS = "pref_clear_custom_icons"
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_icon_pack
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_icon_pack
 
     override fun getPreferenceTitle(): Int = R.string.pref_category_icon_pack_title
 
@@ -97,7 +97,7 @@ class SettingsIconPackFragment : AbstractSettingsFragment() {
 
     private fun reloadLauncher() {
         val ctx = context ?: return
-        app.murinelauncher.icons.IconPackProgress.start(ctx)
-        app.murinelauncher.icons.IconReloader.reloadAll(ctx)
+        app.pixelhome.icons.IconPackProgress.start(ctx)
+        app.pixelhome.icons.IconReloader.reloadAll(ctx)
     }
 }

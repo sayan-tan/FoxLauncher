@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Bildirimler için aşağı kaydır</string>
     <string name="pref_swipe_down_notifications_summary">Bildirim panelini açmak için ana ekranda aşağı kaydır</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Ara…</string>
-    <string name="murine_search_hint_provider">%1$s ile ara</string>
-    <string name="murine_search_hint_generic">Web\'de ara</string>
-    <string name="murine_search_button_desc">Ara</string>
-    <string name="murine_voice_search_desc">Sesli arama</string>
-    <string name="murine_voice_search_prompt">Şimdi konuş...</string>
-    <string name="murine_lens_desc">Görsel arama</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Ara…</string>
+    <string name="pixelhome_search_hint_provider">%1$s ile ara</string>
+    <string name="pixelhome_search_hint_generic">Web\'de ara</string>
+    <string name="pixelhome_search_button_desc">Ara</string>
+    <string name="pixelhome_voice_search_desc">Sesli arama</string>
+    <string name="pixelhome_voice_search_prompt">Şimdi konuş...</string>
+    <string name="pixelhome_lens_desc">Görsel arama</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Arama çubuğunu göster</string>
     <string name="pref_qsb_search_provider_title">Arama motoru</string>
     <string name="pref_qsb_provider_apps_only">Yalnızca uygulamalar</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Kaydedilen tüm aramalar kalıcı olarak silinecek.</string>
     <string name="pref_qsb_clear_history_toast">Arama geçmişi temizlendi</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Saat</string>
     <string name="smartspace_mode_disabled">Devre dışı</string>
     <string name="pref_smartspace_title">İlk ekran widget\'ı</string>

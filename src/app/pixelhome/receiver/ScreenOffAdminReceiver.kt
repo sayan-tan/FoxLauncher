@@ -1,4 +1,4 @@
-package app.murinelauncher.receiver
+package app.pixelhome.receiver
 
 import android.app.admin.DeviceAdminReceiver
 import android.content.Context

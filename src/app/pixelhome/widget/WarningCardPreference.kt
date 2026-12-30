@@ -1,4 +1,4 @@
-package app.murinelauncher.widget
+package app.pixelhome.widget
 
 import android.content.Context
 import android.content.res.ColorStateList

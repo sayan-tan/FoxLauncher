@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Свайп вниз для уведомлений</string>
     <string name="pref_swipe_down_notifications_summary">Проведите вниз по главному экрану, чтобы открыть панель уведомлений</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Поиск…</string>
-    <string name="murine_search_hint_provider">Искать в %1$s</string>
-    <string name="murine_search_hint_generic">Искать в интернете</string>
-    <string name="murine_search_button_desc">Поиск</string>
-    <string name="murine_voice_search_desc">Голосовой поиск</string>
-    <string name="murine_voice_search_prompt">Говорите...</string>
-    <string name="murine_lens_desc">Визуальный поиск</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Поиск…</string>
+    <string name="pixelhome_search_hint_provider">Искать в %1$s</string>
+    <string name="pixelhome_search_hint_generic">Искать в интернете</string>
+    <string name="pixelhome_search_button_desc">Поиск</string>
+    <string name="pixelhome_voice_search_desc">Голосовой поиск</string>
+    <string name="pixelhome_voice_search_prompt">Говорите...</string>
+    <string name="pixelhome_lens_desc">Визуальный поиск</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Показывать строку поиска</string>
     <string name="pref_qsb_search_provider_title">Поисковая система</string>
     <string name="pref_qsb_provider_apps_only">Только приложения</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Все сохранённые поисковые запросы будут удалены безвозвратно.</string>
     <string name="pref_qsb_clear_history_toast">История поиска очищена</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Часы</string>
     <string name="smartspace_mode_disabled">Отключено</string>
     <string name="pref_smartspace_title">Виджет первого экрана</string>

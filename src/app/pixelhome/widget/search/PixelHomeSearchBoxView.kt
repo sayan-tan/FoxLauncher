@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.search
+package app.pixelhome.widget.search
 
 import android.app.SearchManager
 import android.content.ActivityNotFoundException
@@ -28,9 +28,9 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import app.murinelauncher.graphics.WorkspaceBlurUtils
-import app.murinelauncher.graphics.WorkspaceBlurUtils.Companion.isBlurDrawable
-import app.murinelauncher.widget.search.MurineSearchBarView.Companion.TAG
+import app.pixelhome.graphics.WorkspaceBlurUtils
+import app.pixelhome.graphics.WorkspaceBlurUtils.Companion.isBlurDrawable
+import app.pixelhome.widget.search.PixelHomeSearchBarView.Companion.TAG
 import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.BubbleTextView
 import com.android.launcher3.DragSource
@@ -54,7 +54,7 @@ import com.android.launcher3.views.ActivityContext
 import java.util.stream.Collectors
 import org.json.JSONArray
 
-class MurineSearchBoxView(context: Context, attrs: AttributeSet?) :
+class PixelHomeSearchBoxView(context: Context, attrs: AttributeSet?) :
     AbstractFloatingView(context, attrs), DragSource, DragController.DragListener {
 
     private lateinit var searchInput: ExtendedEditText
@@ -380,7 +380,7 @@ class MurineSearchBoxView(context: Context, attrs: AttributeSet?) :
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
             val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.murine_search_row, parent, false)
+                .inflate(R.layout.pixelhome_search_row, parent, false)
             return ViewHolder(view)
         }
 
@@ -417,7 +417,7 @@ class MurineSearchBoxView(context: Context, attrs: AttributeSet?) :
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
             val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.murine_search_row, parent, false)
+                .inflate(R.layout.pixelhome_search_row, parent, false)
             return ViewHolder(view)
         }
 
@@ -446,10 +446,10 @@ class MurineSearchBoxView(context: Context, attrs: AttributeSet?) :
 
         fun show(launcher: Launcher) {
             val view = launcher.layoutInflater.inflate(
-                R.layout.murine_search_box,
+                R.layout.pixelhome_search_box,
                 launcher.dragLayer,
                 false
-            ) as MurineSearchBoxView
+            ) as PixelHomeSearchBoxView
             launcher.dragLayer.addView(view)
             view.mIsOpen = true
         }

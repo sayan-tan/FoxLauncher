@@ -48,7 +48,7 @@
 
     <PreferenceCategory android:title="@string/pref_subcategory_layout">
 
-        <app.murinelauncher.widget.radio.RadioGroupPreference
+        <app.pixelhome.widget.radio.RadioGroupPreference
             android:icon="@drawable/ic_settings_smartspace"
             android:key="pref_smartspace_mode"
             android:title="@string/pref_smartspace_title"
@@ -58,7 +58,7 @@
         <com.android.settingslib.widget.ExpandablePreference
             android:title="@string/pref_group_grid_size_title"
             android:summary="@string/pref_group_grid_size_desc">
-            <app.murinelauncher.widget.CustomSeekBarPreference
+            <app.pixelhome.widget.CustomSeekBarPreference
                 android:title="@string/pref_label_grid_width"
                 android:key="pref_grid_size_width"
                 android:defaultValue="4"
@@ -66,9 +66,9 @@
                 android:max="10"
                 app:showIncrementButtons="false"
                 app:showTicks="true">
-            </app.murinelauncher.widget.CustomSeekBarPreference>
+            </app.pixelhome.widget.CustomSeekBarPreference>
 
-            <app.murinelauncher.widget.CustomSeekBarPreference
+            <app.pixelhome.widget.CustomSeekBarPreference
                 android:title="@string/pref_label_grid_height"
                 android:key="pref_grid_size_height"
                 android:defaultValue="5"
@@ -76,7 +76,7 @@
                 android:max="10"
                 app:showIncrementButtons="false"
                 app:showTicks="true">
-            </app.murinelauncher.widget.CustomSeekBarPreference>
+            </app.pixelhome.widget.CustomSeekBarPreference>
         </com.android.settingslib.widget.ExpandablePreference>
     </PreferenceCategory>
 

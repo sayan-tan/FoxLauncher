@@ -1,4 +1,4 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.content.pm.LauncherApps
 import android.os.Bundle
@@ -13,10 +13,10 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
-import app.murinelauncher.settings.hiddenapps.AppLock
-import app.murinelauncher.settings.hiddenapps.HiddenAppPreference
-import app.murinelauncher.settings.hiddenapps.HiddenAppsRepository
-import app.murinelauncher.settings.common.AbstractSettingsFragment
+import app.pixelhome.settings.hiddenapps.AppLock
+import app.pixelhome.settings.hiddenapps.HiddenAppPreference
+import app.pixelhome.settings.hiddenapps.HiddenAppsRepository
+import app.pixelhome.settings.common.AbstractSettingsFragment
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.R
 import com.android.launcher3.icons.cache.CacheLookupFlag
@@ -28,7 +28,7 @@ import com.google.android.material.appbar.AppBarLayout
 class SettingsHiddenAppsFragment : AbstractSettingsFragment() {
 
     companion object {
-        /** Murine Launcher will always be hidden from itself **/
+        /** PixelHome will always be hidden from itself **/
         const val HIDE_SELF = true
 
         /** Tab shown but not usable, e.g. App Lock without the LOCK_APPS permission. */
@@ -44,7 +44,7 @@ class SettingsHiddenAppsFragment : AbstractSettingsFragment() {
     private var tabLocked: Button? = null
     private var pendingLockPackage: String? = null
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_hidden_apps
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_hidden_apps
 
     override fun getPreferenceTitle(): Int =
         if (AppLock.hasApi) R.string.pref_category_hidden_locked_apps_title

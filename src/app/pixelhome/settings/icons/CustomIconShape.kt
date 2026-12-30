@@ -1,4 +1,4 @@
-package app.murinelauncher.settings.icons
+package app.pixelhome.settings.icons
 
 import android.app.Activity
 import android.content.Context
@@ -7,7 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Base64
 import androidx.core.graphics.PathParser
-import app.murinelauncher.settings.SettingsIconsFragment
+import app.pixelhome.settings.SettingsIconsFragment
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.graphics.ThemeManager
 import com.android.launcher3.settings.SettingsActivity
@@ -18,10 +18,10 @@ import java.util.zip.InflaterInputStream
 import kotlin.to
 
 /**
- * The Custom icon shape: made on the website's editor, sent back with murine-home://icon-shape?shape=...
+ * The Custom icon shape: made on the website's editor, sent back with pixelhome://icon-shape?shape=...
  */
 object CustomIconShape {
-    private const val EDITOR_URL = "https://www.murinelauncher.app/icon-shapes/"
+    private const val EDITOR_URL = "https://www.pixelhomelauncher.app/icon-shapes/"
     private const val MAX_PATH = 200_000 // characters, far more than the website's shapes take
 
     fun openEditor(context: Context) =

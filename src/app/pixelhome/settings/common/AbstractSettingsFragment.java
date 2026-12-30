@@ -1,4 +1,4 @@
-package app.murinelauncher.settings.common;
+package app.pixelhome.settings.common;
 
 import static android.provider.Settings.Global.DEVELOPMENT_SETTINGS_ENABLED;
 import static com.android.launcher3.BuildConfig.IS_DEBUG_DEVICE;

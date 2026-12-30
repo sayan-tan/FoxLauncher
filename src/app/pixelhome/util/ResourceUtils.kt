@@ -1,4 +1,4 @@
-package app.murinelauncher.util
+package app.pixelhome.util
 
 import android.content.pm.ApplicationInfo
 import android.content.res.AssetManager

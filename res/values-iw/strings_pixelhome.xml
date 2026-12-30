@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">החלקה מטה להתראות</string>
     <string name="pref_swipe_down_notifications_summary">החלק מטה במסך הבית כדי לפתוח את לוח ההתראות</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">חיפוש…</string>
-    <string name="murine_search_hint_provider">חיפוש באמצעות %1$s</string>
-    <string name="murine_search_hint_generic">חיפוש באינטרנט</string>
-    <string name="murine_search_button_desc">חיפוש</string>
-    <string name="murine_voice_search_desc">חיפוש קולי</string>
-    <string name="murine_voice_search_prompt">דבר עכשיו...</string>
-    <string name="murine_lens_desc">חיפוש חזותי</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">חיפוש…</string>
+    <string name="pixelhome_search_hint_provider">חיפוש באמצעות %1$s</string>
+    <string name="pixelhome_search_hint_generic">חיפוש באינטרנט</string>
+    <string name="pixelhome_search_button_desc">חיפוש</string>
+    <string name="pixelhome_voice_search_desc">חיפוש קולי</string>
+    <string name="pixelhome_voice_search_prompt">דבר עכשיו...</string>
+    <string name="pixelhome_lens_desc">חיפוש חזותי</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">הצגת סרגל החיפוש</string>
     <string name="pref_qsb_search_provider_title">מנוע חיפוש</string>
     <string name="pref_qsb_provider_apps_only">אפליקציות בלבד</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">כל שאילתות החיפוש השמורות יוסרו לצמיתות.</string>
     <string name="pref_qsb_clear_history_toast">היסטוריית החיפוש נוקתה</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">שעון</string>
     <string name="smartspace_mode_disabled">מושבת</string>
     <string name="pref_smartspace_title">ווידג\'ט המסך הראשון</string>

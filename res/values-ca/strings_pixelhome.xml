@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Llisca avall per a les notificacions</string>
     <string name="pref_swipe_down_notifications_summary">Llisca cap avall a la pantalla d\'inici per obrir el plafó de notificacions</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Cerca…</string>
-    <string name="murine_search_hint_provider">Cerca amb %1$s</string>
-    <string name="murine_search_hint_generic">Cerca al web</string>
-    <string name="murine_search_button_desc">Cerca</string>
-    <string name="murine_voice_search_desc">Cerca per veu</string>
-    <string name="murine_voice_search_prompt">Parla ara...</string>
-    <string name="murine_lens_desc">Cerca visual</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Cerca…</string>
+    <string name="pixelhome_search_hint_provider">Cerca amb %1$s</string>
+    <string name="pixelhome_search_hint_generic">Cerca al web</string>
+    <string name="pixelhome_search_button_desc">Cerca</string>
+    <string name="pixelhome_voice_search_desc">Cerca per veu</string>
+    <string name="pixelhome_voice_search_prompt">Parla ara...</string>
+    <string name="pixelhome_lens_desc">Cerca visual</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Mostra la barra de cerca</string>
     <string name="pref_qsb_search_provider_title">Motor de cerca</string>
     <string name="pref_qsb_provider_apps_only">Només aplicacions</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Totes les cerques desades s\'eliminaran permanentment.</string>
     <string name="pref_qsb_clear_history_toast">Historial de cerca esborrat</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Rellotge</string>
     <string name="smartspace_mode_disabled">Desactivat</string>
     <string name="pref_smartspace_title">Widget de la primera pantalla</string>

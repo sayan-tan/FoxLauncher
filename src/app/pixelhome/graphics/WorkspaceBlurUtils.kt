@@ -1,4 +1,4 @@
-package app.murinelauncher.graphics
+package app.pixelhome.graphics
 
 import android.app.AppGlobals
 import android.graphics.Canvas
@@ -11,7 +11,7 @@ import android.view.View
 import android.view.ViewRootImpl
 import android.view.Window
 import androidx.core.util.Consumer
-import app.murinelauncher.util.function.TriConsumer
+import app.pixelhome.util.function.TriConsumer
 import com.android.internal.graphics.drawable.BackgroundBlurDrawable
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
@@ -80,7 +80,7 @@ class WorkspaceBlurUtils {
     abstract class BlurType(val radius: Int, val blurWorkspace: Boolean) {
         init {BLUR_TYPES.add(this)}
         private var blurDrawableImpl : MutableMap<ViewRootImpl, BackgroundBlurDrawable> = ConcurrentHashMap()
-        private var fallbackDrawableImpl : MutableMap<Int, MurineLayerDrawable> = ConcurrentHashMap()
+        private var fallbackDrawableImpl : MutableMap<Int, PixelHomeLayerDrawable> = ConcurrentHashMap()
         /**
          * Built once per [BlurType]; captures only `this` (for [radius]), so [computeIfAbsent] can
          * reuse it instead of allocating a fresh lambda every frame.
@@ -91,7 +91,7 @@ class WorkspaceBlurUtils {
                 createdDrawable = it
             }
         }
-        private val fallbackFactory = Function<Int, MurineLayerDrawable> { MurineLayerDrawable() }
+        private val fallbackFactory = Function<Int, PixelHomeLayerDrawable> { PixelHomeLayerDrawable() }
         /** Set by [blurFactory], which only runs on a miss; read and cleared right after. */
         private var createdDrawable: BackgroundBlurDrawable? = null
         private val viewRootProvider: View.() -> ViewRootImpl? = if (radius > 0) View::getViewRootImpl else {_: View -> null}
@@ -130,7 +130,7 @@ class WorkspaceBlurUtils {
         }
 
         @Suppress("RedundantNullableReturnType")
-        fun fallbackDrawable(window: Window): MurineLayerDrawable {
+        fun fallbackDrawable(window: Window): PixelHomeLayerDrawable {
             return fallbackDrawableImpl.computeIfAbsent(System.identityHashCode(window), fallbackFactory)
         }
     }
@@ -147,7 +147,7 @@ class WorkspaceBlurUtils {
             R.color.drawer_sheet_color_mica, android.R.color.transparent)
     }
 
-    class MurineLayerDrawable(private val topLayer: PaintDrawable = PaintDrawable()) : LayerDrawable(arrayOf(NO_OP_DRAWABLE, topLayer)) {
+    class PixelHomeLayerDrawable(private val topLayer: PaintDrawable = PaintDrawable()) : LayerDrawable(arrayOf(NO_OP_DRAWABLE, topLayer)) {
         companion object {
             const val BLUR_ID = 0
             const val TINT_ID = 1

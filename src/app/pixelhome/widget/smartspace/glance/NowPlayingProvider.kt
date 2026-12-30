@@ -1,5 +1,5 @@
 // Adapted from Lawnchair (https://github.com/LawnchairLauncher/lawnchair), Copyright (C) 2024 Lawnchair, Apache 2.0
-package app.murinelauncher.widget.smartspace.glance
+package app.pixelhome.widget.smartspace.glance
 
 import android.content.ComponentName
 import android.content.Context
@@ -14,7 +14,7 @@ import android.os.Looper
 import android.view.View
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.getSystemService
-import app.murinelauncher.settings.SettingsIconsFragment
+import app.pixelhome.settings.SettingsIconsFragment
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
 import com.android.launcher3.notification.NotificationListener

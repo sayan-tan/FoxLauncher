@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.accessibility
+package app.pixelhome.widget.accessibility
 
 import android.os.Bundle
 import android.view.LayoutInflater

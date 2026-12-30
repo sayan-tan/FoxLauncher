@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.smartspace;
+package app.pixelhome.widget.smartspace;
 
 import android.appwidget.AppWidgetHostView;
 import android.appwidget.AppWidgetProviderInfo;
@@ -7,8 +7,8 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 
-import app.murinelauncher.settings.SettingsGlanceFragment;
-import app.murinelauncher.widget.smartspace.glance.SmartspaceWidgetReader;
+import app.pixelhome.settings.SettingsGlanceFragment;
+import app.pixelhome.widget.smartspace.glance.SmartspaceWidgetReader;
 
 import com.android.launcher3.LauncherPrefChangeListener;
 import com.android.launcher3.LauncherPrefs;
@@ -57,7 +57,7 @@ public class GlanceWidgetPlugin implements CustomWidgetPlugin {
         // Google's may overflow its own bounds (as tall as they are), like it does as a widget of its own
         parent.setClipChildren(view == null);
         parent.addView(view != null ? view
-                : LayoutInflater.from(context).inflate(R.layout.murine_glance_widget, parent, false));
+                : LayoutInflater.from(context).inflate(R.layout.pixelhome_glance_widget, parent, false));
     }
 
     @Override
@@ -67,7 +67,7 @@ public class GlanceWidgetPlugin implements CustomWidgetPlugin {
 
     @Override
     public View createPreviewView(Context context) {
-        return LayoutInflater.from(context).inflate(R.layout.murine_glance_widget, null, false);
+        return LayoutInflater.from(context).inflate(R.layout.pixelhome_glance_widget, null, false);
     }
 
     @Override

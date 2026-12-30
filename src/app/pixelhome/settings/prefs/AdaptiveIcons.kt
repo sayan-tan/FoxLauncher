@@ -1,4 +1,4 @@
-package app.murinelauncher.settings.prefs
+package app.pixelhome.settings.prefs
 
 import androidx.annotation.StringRes
 import com.android.launcher3.R

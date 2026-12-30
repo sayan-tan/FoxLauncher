@@ -1,4 +1,4 @@
-package app.murinelauncher.icons
+package app.pixelhome.icons
 
 import android.app.Activity
 import android.app.Application

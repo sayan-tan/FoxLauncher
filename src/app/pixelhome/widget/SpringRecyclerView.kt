@@ -1,11 +1,11 @@
-package app.murinelauncher.widget
+package app.pixelhome.widget
 
 import android.content.Context
 import android.graphics.Canvas
 import android.util.AttributeSet
 import android.widget.EdgeEffect
 import androidx.recyclerview.widget.RecyclerView
-import app.murinelauncher.ui.StretchEdgeEffect
+import app.pixelhome.ui.StretchEdgeEffect
 
 /**
  * A RecyclerView that applies [StretchEdgeEffect] stretch transformations.

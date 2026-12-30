@@ -1,13 +1,13 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import androidx.preference.Preference
-import app.murinelauncher.graphics.IconShapeDrawables
-import app.murinelauncher.settings.common.AbstractSettingsFragment
-import app.murinelauncher.settings.icons.CustomIconShape
-import app.murinelauncher.settings.prefs.AdaptiveIcons
-import app.murinelauncher.util.isResourceHackSupported
-import app.murinelauncher.settings.prefs.LabelVisibility
-import app.murinelauncher.widget.radio.RadioGroupPreference
+import app.pixelhome.graphics.IconShapeDrawables
+import app.pixelhome.settings.common.AbstractSettingsFragment
+import app.pixelhome.settings.icons.CustomIconShape
+import app.pixelhome.settings.prefs.AdaptiveIcons
+import app.pixelhome.util.isResourceHackSupported
+import app.pixelhome.settings.prefs.LabelVisibility
+import app.pixelhome.widget.radio.RadioGroupPreference
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
@@ -28,7 +28,7 @@ public final class SettingsIconsFragment: AbstractSettingsFragment() {
         const val ADAPTIVE_ICONS_KEY: String = "pref_adaptive_icons"
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_icons
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_icons
 
     override fun getPreferenceTitle(): Int? = R.string.pref_category_icons_title
 
@@ -67,8 +67,8 @@ public final class SettingsIconsFragment: AbstractSettingsFragment() {
                     }
                     setOnSelected { _ ->
                         context?.let {
-                            app.murinelauncher.icons.IconPackProgress.start(it)
-                            app.murinelauncher.icons.IconReloader.reloadAll(it)
+                            app.pixelhome.icons.IconPackProgress.start(it)
+                            app.pixelhome.icons.IconReloader.reloadAll(it)
                         }
                     }
                 }

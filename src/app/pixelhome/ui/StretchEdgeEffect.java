@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.murinelauncher.ui;
+package app.pixelhome.ui;
 
 import android.animation.ValueAnimator;
 import android.content.Context;

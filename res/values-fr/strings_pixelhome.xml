@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Balayer pour les notifications</string>
     <string name="pref_swipe_down_notifications_summary">Balayer vers le bas sur l\'écran d\'accueil pour ouvrir le volet des notifications</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Rechercher…</string>
-    <string name="murine_search_hint_provider">Rechercher avec %1$s</string>
-    <string name="murine_search_hint_generic">Rechercher sur le Web</string>
-    <string name="murine_search_button_desc">Rechercher</string>
-    <string name="murine_voice_search_desc">Recherche vocale</string>
-    <string name="murine_voice_search_prompt">Parlez maintenant...</string>
-    <string name="murine_lens_desc">Recherche visuelle</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Rechercher…</string>
+    <string name="pixelhome_search_hint_provider">Rechercher avec %1$s</string>
+    <string name="pixelhome_search_hint_generic">Rechercher sur le Web</string>
+    <string name="pixelhome_search_button_desc">Rechercher</string>
+    <string name="pixelhome_voice_search_desc">Recherche vocale</string>
+    <string name="pixelhome_voice_search_prompt">Parlez maintenant...</string>
+    <string name="pixelhome_lens_desc">Recherche visuelle</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Afficher la barre de recherche</string>
     <string name="pref_qsb_search_provider_title">Moteur de recherche</string>
     <string name="pref_qsb_provider_apps_only">Applications uniquement</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Toutes les recherches enregistrées seront définitivement supprimées.</string>
     <string name="pref_qsb_clear_history_toast">Historique de recherche effacé</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Horloge</string>
     <string name="smartspace_mode_disabled">Désactivé</string>
     <string name="pref_smartspace_title">Widget du premier écran</string>

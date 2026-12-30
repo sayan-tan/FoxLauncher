@@ -1,4 +1,4 @@
-package app.murinelauncher.settings.hiddenapps
+package app.pixelhome.settings.hiddenapps
 
 import android.content.ComponentName
 import android.content.Context

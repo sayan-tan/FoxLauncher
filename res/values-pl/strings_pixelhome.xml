@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Przesuń w dół po powiadomienia</string>
     <string name="pref_swipe_down_notifications_summary">Przesuń palcem w dół na ekranie głównym, aby rozwinąć panel powiadomień</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Szukaj…</string>
-    <string name="murine_search_hint_provider">Szukaj w %1$s</string>
-    <string name="murine_search_hint_generic">Szukaj w internecie</string>
-    <string name="murine_search_button_desc">Szukaj</string>
-    <string name="murine_voice_search_desc">Wyszukiwanie głosowe</string>
-    <string name="murine_voice_search_prompt">Mów teraz...</string>
-    <string name="murine_lens_desc">Wyszukiwanie wizualne</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Szukaj…</string>
+    <string name="pixelhome_search_hint_provider">Szukaj w %1$s</string>
+    <string name="pixelhome_search_hint_generic">Szukaj w internecie</string>
+    <string name="pixelhome_search_button_desc">Szukaj</string>
+    <string name="pixelhome_voice_search_desc">Wyszukiwanie głosowe</string>
+    <string name="pixelhome_voice_search_prompt">Mów teraz...</string>
+    <string name="pixelhome_lens_desc">Wyszukiwanie wizualne</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Pokaż pasek wyszukiwania</string>
     <string name="pref_qsb_search_provider_title">Wyszukiwarka</string>
     <string name="pref_qsb_provider_apps_only">Tylko aplikacje</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Wszystkie zapisane zapytania zostaną trwale usunięte.</string>
     <string name="pref_qsb_clear_history_toast">Historia wyszukiwania wyczyszczona</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Zegar</string>
     <string name="smartspace_mode_disabled">Wyłączone</string>
     <string name="pref_smartspace_title">Widżet pierwszego ekranu</string>

@@ -102,15 +102,15 @@
     <string name="pref_swipe_down_notifications_title">Swipe down for notifications</string>
     <string name="pref_swipe_down_notifications_summary">Swipe down on home screen to expand the notification shade</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Search…</string>
-    <string name="murine_search_hint_provider">Search with %1$s</string>
-    <string name="murine_search_hint_generic">Search on the web</string>
-    <string name="murine_search_button_desc">Search</string>
-    <string name="murine_voice_search_desc">Voice search</string>
-    <string name="murine_voice_search_prompt">Speak now...</string>
-    <string name="murine_lens_desc">Visual search</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Search…</string>
+    <string name="pixelhome_search_hint_provider">Search with %1$s</string>
+    <string name="pixelhome_search_hint_generic">Search on the web</string>
+    <string name="pixelhome_search_button_desc">Search</string>
+    <string name="pixelhome_voice_search_desc">Voice search</string>
+    <string name="pixelhome_voice_search_prompt">Speak now...</string>
+    <string name="pixelhome_lens_desc">Visual search</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Show search bar</string>
     <string name="pref_qsb_search_provider_title">Search provider</string>
     <string name="pref_qsb_provider_apps_only">Apps only</string>
@@ -129,7 +129,7 @@
     <string name="pref_qsb_clear_history_confirm_message">This will permanently remove all saved search queries.</string>
     <string name="pref_qsb_clear_history_toast">Search history cleared</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Clock</string>
     <string name="smartspace_mode_disabled">Disabled</string>
     <string name="pref_smartspace_title">First screen widget</string>

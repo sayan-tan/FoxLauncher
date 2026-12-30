@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.smartspace
+package app.pixelhome.widget.smartspace
 
 import android.content.Context
 import com.android.launcher3.R
@@ -12,17 +12,17 @@ enum class SmartspaceMode(
     val iconRes: Int,
     val summaryRes: Int
 ) {
-    MURINE_CLOCK(
+    PIXELHOME_CLOCK(
         displayNameRes = R.string.smartspace_mode_clock,
         iconRes = R.drawable.ic_pref_smartspace_clock,
         summaryRes = R.string.pref_smartspace_summary_clock
     ),
-    MURINE_GLANCE(
+    PIXELHOME_GLANCE(
         displayNameRes = R.string.glance_widget_label,
         iconRes = R.drawable.ic_pref_smartspace_glance,
         summaryRes = R.string.pref_smartspace_summary_glance
     ),
-    /** Discontinued, kept to read old settings: switched to [MURINE_GLANCE] once found, see ModelCallbacks */
+    /** Discontinued, kept to read old settings: switched to [PIXELHOME_GLANCE] once found, see ModelCallbacks */
     GOOGLE_SMARTSPACE(
         displayNameRes = /*R.string.smartspace_mode_google*/ R.string.glance_widget_label,
         iconRes = R.drawable.ic_pref_smartspace_glance,

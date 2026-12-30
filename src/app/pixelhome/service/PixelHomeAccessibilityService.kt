@@ -1,13 +1,13 @@
-package app.murinelauncher.service
+package app.pixelhome.service
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Intent
 import android.view.accessibility.AccessibilityEvent
 
-class MurineAccessibilityService: AccessibilityService() {
+class PixelHomeAccessibilityService: AccessibilityService() {
     public companion object {
-        @JvmField public var INSTANCE: MurineAccessibilityService? = null;
+        @JvmField public var INSTANCE: PixelHomeAccessibilityService? = null;
     }
 
     override fun onServiceConnected() {

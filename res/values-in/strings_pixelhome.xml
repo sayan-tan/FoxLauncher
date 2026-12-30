@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Usap ke bawah untuk notifikasi</string>
     <string name="pref_swipe_down_notifications_summary">Usap ke bawah di layar utama untuk membuka bilah notifikasi</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Cari…</string>
-    <string name="murine_search_hint_provider">Cari dengan %1$s</string>
-    <string name="murine_search_hint_generic">Cari di web</string>
-    <string name="murine_search_button_desc">Cari</string>
-    <string name="murine_voice_search_desc">Pencarian suara</string>
-    <string name="murine_voice_search_prompt">Bicara sekarang...</string>
-    <string name="murine_lens_desc">Pencarian visual</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Cari…</string>
+    <string name="pixelhome_search_hint_provider">Cari dengan %1$s</string>
+    <string name="pixelhome_search_hint_generic">Cari di web</string>
+    <string name="pixelhome_search_button_desc">Cari</string>
+    <string name="pixelhome_voice_search_desc">Pencarian suara</string>
+    <string name="pixelhome_voice_search_prompt">Bicara sekarang...</string>
+    <string name="pixelhome_lens_desc">Pencarian visual</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Tampilkan bilah pencarian</string>
     <string name="pref_qsb_search_provider_title">Mesin pencarian</string>
     <string name="pref_qsb_provider_apps_only">Hanya aplikasi</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Semua kueri tersimpan akan dihapus secara permanen.</string>
     <string name="pref_qsb_clear_history_toast">Riwayat pencarian dihapus</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Jam</string>
     <string name="smartspace_mode_disabled">Nonaktif</string>
     <string name="pref_smartspace_title">Widget layar pertama</string>

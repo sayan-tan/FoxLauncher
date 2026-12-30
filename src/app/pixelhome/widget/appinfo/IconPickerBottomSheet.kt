@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.appinfo
+package app.pixelhome.widget.appinfo
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -18,12 +18,12 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import app.murinelauncher.icons.IconPackManager
+import app.pixelhome.icons.IconPackManager
 import android.icu.text.Collator
 import android.icu.text.RuleBasedCollator
 import android.icu.text.SearchIterator
 import android.icu.text.StringSearch
-import app.murinelauncher.widget.radio.RadioGroupBottomSheet
+import app.pixelhome.widget.radio.RadioGroupBottomSheet
 import java.text.StringCharacterIterator
 import com.android.launcher3.R
 import com.android.launcher3.util.Executors

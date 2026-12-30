@@ -1,4 +1,4 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -7,12 +7,12 @@ import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
 import androidx.preference.TwoStatePreference
-import app.murinelauncher.graphics.WorkspaceBlurUtils
-import app.murinelauncher.settings.common.AbstractSettingsFragment
-import app.murinelauncher.widget.CustomSeekBarPreference
-import app.murinelauncher.widget.radio.RadioGroupPreference
-import app.murinelauncher.widget.search.MurineSearchBoxView
-import app.murinelauncher.widget.search.SearchProvider
+import app.pixelhome.graphics.WorkspaceBlurUtils
+import app.pixelhome.settings.common.AbstractSettingsFragment
+import app.pixelhome.widget.CustomSeekBarPreference
+import app.pixelhome.widget.radio.RadioGroupPreference
+import app.pixelhome.widget.search.PixelHomeSearchBoxView
+import app.pixelhome.widget.search.SearchProvider
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
 import com.android.launcher3.util.DisplayController
@@ -36,7 +36,7 @@ public final class SettingsQsbFragment: AbstractSettingsFragment() {
         const val CUSTOM_SEARCH_EXAMPLE = "https://test.com?q=%s"
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_qsb
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_qsb
 
     override fun getPreferenceTitle(): Int? = R.string.pref_category_qsb_title
 
@@ -139,7 +139,7 @@ public final class SettingsQsbFragment: AbstractSettingsFragment() {
                         .setTitle(R.string.pref_qsb_clear_history_confirm_title)
                         .setMessage(R.string.pref_qsb_clear_history_confirm_message)
                         .setPositiveButton(android.R.string.ok) { _, _ ->
-                            MurineSearchBoxView.clearHistory(requireContext())
+                            PixelHomeSearchBoxView.clearHistory(requireContext())
                             Toast.makeText(requireContext(), R.string.pref_qsb_clear_history_toast, Toast.LENGTH_SHORT).show()
                         }
                         .setNegativeButton(android.R.string.cancel, null)

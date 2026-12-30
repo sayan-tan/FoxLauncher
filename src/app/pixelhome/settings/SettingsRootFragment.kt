@@ -1,4 +1,4 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.content.Context
 import android.content.Intent
@@ -6,11 +6,11 @@ import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.annotation.VisibleForTesting
 import androidx.preference.Preference
-import app.murinelauncher.graphics.WorkspaceBlurUtils
-import app.murinelauncher.settings.common.AbstractSettingsFragment
-import app.murinelauncher.settings.hiddenapps.HiddenAppsRepository
-import app.murinelauncher.theme.ThemeOverride
-import app.murinelauncher.widget.search.SearchProvider
+import app.pixelhome.graphics.WorkspaceBlurUtils
+import app.pixelhome.settings.common.AbstractSettingsFragment
+import app.pixelhome.settings.hiddenapps.HiddenAppsRepository
+import app.pixelhome.theme.ThemeOverride
+import app.pixelhome.widget.search.SearchProvider
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherPrefs
@@ -31,7 +31,7 @@ public final class SettingsRootFragment: AbstractSettingsFragment() {
         private const val ROOT_QSB_KEY = "pref_root_qsb"
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_root
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_root
 
     override fun initPreference(preference: Preference, info: DisplayController.Info): Boolean {
         when (preference.key) {

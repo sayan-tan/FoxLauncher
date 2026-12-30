@@ -1,11 +1,11 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.content.Intent
 import android.view.View
 import androidx.core.os.bundleOf
 import androidx.preference.Preference
-import app.murinelauncher.settings.common.AbstractSettingsFragment
-import app.murinelauncher.widget.SettingsSwitchPreference
+import app.pixelhome.settings.common.AbstractSettingsFragment
+import app.pixelhome.widget.SettingsSwitchPreference
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
 import com.android.launcher3.settings.SettingsActivity
@@ -22,7 +22,7 @@ class SettingsClockFragment : AbstractSettingsFragment() {
         const val GLANCE = "pref_clock_glance"
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_clock
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_clock
 
     override fun getPreferenceTitle(): Int? = R.string.smartspace_mode_clock
 

@@ -1,4 +1,4 @@
-package app.murinelauncher.settings.common;
+package app.pixelhome.settings.common;
 
 import android.view.View;
 import android.view.ViewGroup;

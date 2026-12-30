@@ -1,12 +1,12 @@
-package app.murinelauncher.widget.appinfo
+package app.pixelhome.widget.appinfo
 
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.preference.SwitchPreferenceCompat
-import app.murinelauncher.widget.radio.RadioGroupBottomSheet
-import app.murinelauncher.widget.radio.RadioGroupBottomSheet.RadioPreferenceFragment
+import app.pixelhome.widget.radio.RadioGroupBottomSheet
+import app.pixelhome.widget.radio.RadioGroupBottomSheet.RadioPreferenceFragment
 import com.android.launcher3.R
 
 /**

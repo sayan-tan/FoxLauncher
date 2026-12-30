@@ -1,13 +1,13 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.view.View
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
-import app.murinelauncher.settings.common.AbstractSettingsFragment
-import app.murinelauncher.widget.CustomSeekBarPreference
-import app.murinelauncher.widget.radio.RadioGroupPreference
-import app.murinelauncher.widget.smartspace.GlanceProvider
-import app.murinelauncher.widget.smartspace.glance.NowPlayingProvider
+import app.pixelhome.settings.common.AbstractSettingsFragment
+import app.pixelhome.widget.CustomSeekBarPreference
+import app.pixelhome.widget.radio.RadioGroupPreference
+import app.pixelhome.widget.smartspace.GlanceProvider
+import app.pixelhome.widget.smartspace.glance.NowPlayingProvider
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
 import com.android.launcher3.util.DisplayController
@@ -34,7 +34,7 @@ class SettingsGlanceFragment : AbstractSettingsFragment() {
         const val THEME_LIGHT = 1
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_glance
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_glance
 
     override fun getPreferenceTitle(): Int? = R.string.glance_widget_label
 

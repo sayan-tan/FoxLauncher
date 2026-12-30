@@ -1,4 +1,4 @@
-package app.murinelauncher.graphics
+package app.pixelhome.graphics
 
 import android.R
 import android.content.Context

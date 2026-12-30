@@ -1,4 +1,4 @@
-package app.murinelauncher.util
+package app.pixelhome.util
 
 object Constants {
     /**

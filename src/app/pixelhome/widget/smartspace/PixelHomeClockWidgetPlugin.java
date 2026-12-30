@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.smartspace;
+package app.pixelhome.widget.smartspace;
 
 import android.appwidget.AppWidgetHostView;
 import android.appwidget.AppWidgetProviderInfo;
@@ -7,7 +7,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 
-import app.murinelauncher.settings.SettingsClockFragment;
+import app.pixelhome.settings.SettingsClockFragment;
 
 import com.android.launcher3.R;
 import com.android.launcher3.settings.SettingsActivity;
@@ -15,14 +15,14 @@ import com.android.launcher3.widget.LauncherAppWidgetProviderInfo;
 import com.android.systemui.plugins.CustomWidgetPlugin;
 
 /**
- * CustomWidgetPlugin that provides the Murine clock + date widget
+ * CustomWidgetPlugin that provides the PixelHome clock + date widget
  * for the first screen of the home.
  */
-public class MurineClockWidgetPlugin implements CustomWidgetPlugin {
+public class PixelHomeClockWidgetPlugin implements CustomWidgetPlugin {
 
     private final Context mContext;
 
-    public MurineClockWidgetPlugin(Context context) {
+    public PixelHomeClockWidgetPlugin(Context context) {
         mContext = context;
     }
 
@@ -30,7 +30,7 @@ public class MurineClockWidgetPlugin implements CustomWidgetPlugin {
     public void onViewCreated(AppWidgetHostView parent) {
         parent.removeAllViews();
         View clockView = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.murine_clock_widget, parent, false);
+                .inflate(R.layout.pixelhome_clock_widget, parent, false);
         parent.addView(clockView);
     }
 
@@ -42,8 +42,8 @@ public class MurineClockWidgetPlugin implements CustomWidgetPlugin {
     @Override
     public View createPreviewView(Context context) {
         View view = LayoutInflater.from(context)
-                .inflate(R.layout.murine_clock_widget, null, false);
-        if (view instanceof MurineClockView murineClock) murineClock.refreshClockFormat();
+                .inflate(R.layout.pixelhome_clock_widget, null, false);
+        if (view instanceof PixelHomeClockView pixelhomeClock) pixelhomeClock.refreshClockFormat();
         return view;
     }
 

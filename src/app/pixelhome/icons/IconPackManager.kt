@@ -1,4 +1,4 @@
-package app.murinelauncher.icons
+package app.pixelhome.icons
 
 import android.content.ComponentName
 import android.content.Context
@@ -26,8 +26,8 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import androidx.core.content.res.ResourcesCompat
 import app.lawnchair.icons.ClockMetadata
-import app.murinelauncher.theme.ThemeOverride
-import app.murinelauncher.widget.radio.RadioGroupPreference
+import app.pixelhome.theme.ThemeOverride
+import app.pixelhome.widget.radio.RadioGroupPreference
 import com.android.launcher3.LauncherFiles
 import com.android.launcher3.R
 import com.android.launcher3.icons.BaseIconFactory

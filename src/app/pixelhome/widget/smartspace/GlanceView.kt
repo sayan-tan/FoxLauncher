@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.smartspace
+package app.pixelhome.widget.smartspace
 
 import android.app.AlarmManager
 import android.content.ContentUris
@@ -25,9 +25,9 @@ import androidx.core.content.getSystemService
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.children
 import androidx.core.view.isInvisible
-import app.murinelauncher.settings.SettingsGlanceFragment
-import app.murinelauncher.widget.smartspace.glance.GlanceCard
-import app.murinelauncher.widget.smartspace.glance.SmartspaceProvider
+import app.pixelhome.settings.SettingsGlanceFragment
+import app.pixelhome.widget.smartspace.glance.GlanceCard
+import app.pixelhome.widget.smartspace.glance.SmartspaceProvider
 import com.android.launcher3.LauncherPrefChangeListener
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
@@ -278,7 +278,7 @@ class GlanceView(context: Context, attrs: AttributeSet?) : FrameLayout(context, 
     }
 
     private fun chipView(card: GlanceCard, text: CharSequence): TextView {
-        val chip = LayoutInflater.from(context).inflate(R.layout.murine_glance_chip, chips, false) as TextView
+        val chip = LayoutInflater.from(context).inflate(R.layout.pixelhome_glance_chip, chips, false) as TextView
         chip.showCard(card, text, textColor)
         chip.applyShadow()
         chip.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(textColor, 0x1A))

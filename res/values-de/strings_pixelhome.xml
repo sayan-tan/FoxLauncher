@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Wischen für Benachrichtigungen</string>
     <string name="pref_swipe_down_notifications_summary">Auf dem Startbildschirm nach unten wischen, um die Benachrichtigungsleiste zu öffnen</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Suchen…</string>
-    <string name="murine_search_hint_provider">Mit %1$s suchen</string>
-    <string name="murine_search_hint_generic">Im Web suchen</string>
-    <string name="murine_search_button_desc">Suchen</string>
-    <string name="murine_voice_search_desc">Sprachsuche</string>
-    <string name="murine_voice_search_prompt">Sprich jetzt...</string>
-    <string name="murine_lens_desc">Visuelle Suche</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Suchen…</string>
+    <string name="pixelhome_search_hint_provider">Mit %1$s suchen</string>
+    <string name="pixelhome_search_hint_generic">Im Web suchen</string>
+    <string name="pixelhome_search_button_desc">Suchen</string>
+    <string name="pixelhome_voice_search_desc">Sprachsuche</string>
+    <string name="pixelhome_voice_search_prompt">Sprich jetzt...</string>
+    <string name="pixelhome_lens_desc">Visuelle Suche</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Suchleiste anzeigen</string>
     <string name="pref_qsb_search_provider_title">Suchmaschine</string>
     <string name="pref_qsb_provider_apps_only">Nur Apps</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Dadurch werden alle gespeicherten Suchanfragen dauerhaft entfernt.</string>
     <string name="pref_qsb_clear_history_toast">Suchverlauf gelöscht</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Uhr</string>
     <string name="smartspace_mode_disabled">Deaktiviert</string>
     <string name="pref_smartspace_title">Widget auf erstem Bildschirm</string>

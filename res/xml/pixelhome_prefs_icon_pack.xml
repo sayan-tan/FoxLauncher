@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <app.murinelauncher.widget.radio.RadioGroupPreference
+    <app.pixelhome.widget.radio.RadioGroupPreference
         android:key="pref_icon_pack"
         android:title="@string/pref_category_icon_pack_title"
         app:tintSheetIcons="false"
@@ -11,7 +11,7 @@
         app:showPreviewIcon="true" />
     <Preference
         android:key="pref_clear_custom_icons"
-        android:icon="@drawable/ic_murine_delete"
+        android:icon="@drawable/ic_pixelhome_delete"
         android:title="@string/pref_clear_custom_icons_title"
         android:summary="@string/pref_clear_custom_icons_summary" />
 

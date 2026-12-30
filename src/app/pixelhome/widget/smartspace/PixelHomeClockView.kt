@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.smartspace
+package app.pixelhome.widget.smartspace
 
 import android.content.Context
 import android.content.Intent
@@ -13,8 +13,8 @@ import android.widget.LinearLayout
 import android.widget.TextClock
 import android.widget.TextView
 import androidx.core.view.children
-import app.murinelauncher.widget.smartspace.glance.GlanceCard
-import app.murinelauncher.widget.smartspace.glance.SmartspaceProvider
+import app.pixelhome.widget.smartspace.glance.GlanceCard
+import app.pixelhome.widget.smartspace.glance.SmartspaceProvider
 import com.android.launcher3.LauncherPrefChangeListener
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
@@ -25,7 +25,7 @@ import java.util.Locale
  * Simple digital clock + date widget for the first home screen.
  * Shows a large clock and a formatted date below it.
  */
-class MurineClockView @JvmOverloads constructor(
+class PixelHomeClockView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
@@ -46,10 +46,10 @@ class MurineClockView @JvmOverloads constructor(
 
     override fun onFinishInflate() {
         super.onFinishInflate()
-        clockView = findViewById(R.id.murine_clock)
-        dateText = findViewById(R.id.murine_clock_date)
+        clockView = findViewById(R.id.pixelhome_clock)
+        dateText = findViewById(R.id.pixelhome_clock_date)
         // The glance chip, without its chip: looks like the date
-        glance = findViewById<TextView>(R.id.murine_clock_glance)?.apply {
+        glance = findViewById<TextView>(R.id.pixelhome_clock_glance)?.apply {
             background = null
             setPaddingRelative(0, 0, 0, 0)
             dateText?.let { setShadowLayer(it.shadowRadius, it.shadowDx, it.shadowDy, it.shadowColor); alpha = it.alpha }

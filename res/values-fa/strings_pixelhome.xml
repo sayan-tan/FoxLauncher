@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">کشیدن به پایین برای اعلان‌ها</string>
     <string name="pref_swipe_down_notifications_summary">در صفحه اصلی به پایین بکشید تا کشوی اعلان‌ها باز شود</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">جستجو…</string>
-    <string name="murine_search_hint_provider">جستجو با %1$s</string>
-    <string name="murine_search_hint_generic">جستجو در وب</string>
-    <string name="murine_search_button_desc">جستجو</string>
-    <string name="murine_voice_search_desc">جستجوی صوتی</string>
-    <string name="murine_voice_search_prompt">اکنون صحبت کنید...</string>
-    <string name="murine_lens_desc">جستجوی تصویری</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">جستجو…</string>
+    <string name="pixelhome_search_hint_provider">جستجو با %1$s</string>
+    <string name="pixelhome_search_hint_generic">جستجو در وب</string>
+    <string name="pixelhome_search_button_desc">جستجو</string>
+    <string name="pixelhome_voice_search_desc">جستجوی صوتی</string>
+    <string name="pixelhome_voice_search_prompt">اکنون صحبت کنید...</string>
+    <string name="pixelhome_lens_desc">جستجوی تصویری</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">نمایش نوار جستجو</string>
     <string name="pref_qsb_search_provider_title">موتور جستجو</string>
     <string name="pref_qsb_provider_apps_only">فقط برنامه‌ها</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">همه جستجوهای ذخیره‌شده برای همیشه حذف خواهند شد.</string>
     <string name="pref_qsb_clear_history_toast">تاریخچه جستجو پاک شد</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">ساعت</string>
     <string name="smartspace_mode_disabled">غیرفعال</string>
     <string name="pref_smartspace_title">ابزارک صفحه اول</string>

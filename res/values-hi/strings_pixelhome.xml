@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">सूचनाओं के लिए नीचे स्वाइप करें</string>
     <string name="pref_swipe_down_notifications_summary">सूचना पैनल खोलने के लिए होम स्क्रीन पर नीचे स्वाइप करें</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">खोजें…</string>
-    <string name="murine_search_hint_provider">%1$s से खोजें</string>
-    <string name="murine_search_hint_generic">वेब पर खोजें</string>
-    <string name="murine_search_button_desc">खोजें</string>
-    <string name="murine_voice_search_desc">वॉइस खोज</string>
-    <string name="murine_voice_search_prompt">अब बोलें...</string>
-    <string name="murine_lens_desc">दृश्य खोज</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">खोजें…</string>
+    <string name="pixelhome_search_hint_provider">%1$s से खोजें</string>
+    <string name="pixelhome_search_hint_generic">वेब पर खोजें</string>
+    <string name="pixelhome_search_button_desc">खोजें</string>
+    <string name="pixelhome_voice_search_desc">वॉइस खोज</string>
+    <string name="pixelhome_voice_search_prompt">अब बोलें...</string>
+    <string name="pixelhome_lens_desc">दृश्य खोज</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">खोज बार दिखाएँ</string>
     <string name="pref_qsb_search_provider_title">खोज प्रदाता</string>
     <string name="pref_qsb_provider_apps_only">केवल ऐप्स</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">इससे सभी सहेजी गई खोजें स्थायी रूप से हट जाएँगी।</string>
     <string name="pref_qsb_clear_history_toast">खोज इतिहास साफ़ किया गया</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">घड़ी</string>
     <string name="smartspace_mode_disabled">अक्षम</string>
     <string name="pref_smartspace_title">पहली स्क्रीन का विजेट</string>

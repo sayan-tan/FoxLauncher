@@ -1,8 +1,8 @@
-package app.murinelauncher.widget.smartspace
+package app.pixelhome.widget.smartspace
 
 import android.app.Activity
 import android.content.Context
-import app.murinelauncher.widget.smartspace.glance.SmartspaceWidgetReader
+import app.pixelhome.widget.smartspace.glance.SmartspaceWidgetReader
 import com.android.launcher3.R
 
 /** What the At a Glance widget shows: the launcher's own, or a provider's widget as is. */

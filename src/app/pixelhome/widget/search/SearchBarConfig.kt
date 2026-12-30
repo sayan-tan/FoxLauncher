@@ -1,7 +1,7 @@
-package app.murinelauncher.widget.search
+package app.pixelhome.widget.search
 
 /**
- * Static configuration flags for the Murine search bar widget.
+ * Static configuration flags for the PixelHome search bar widget.
  */
 object SearchBarConfig {
     /**

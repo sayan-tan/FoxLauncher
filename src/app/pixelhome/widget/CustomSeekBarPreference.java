@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package app.murinelauncher.widget;
+package app.pixelhome.widget;
 
 import static android.view.HapticFeedbackConstants.CLOCK_TICK;
 

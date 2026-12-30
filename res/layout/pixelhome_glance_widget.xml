@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- At a Glance widget: date and weather, the active cards as chips below -->
 <!-- Margins, paddings and gaps are in GlanceView, which scales them and the content to the height it gets -->
-<app.murinelauncher.widget.smartspace.GlanceView xmlns:android="http://schemas.android.com/apk/res/android"
+<app.pixelhome.widget.smartspace.GlanceView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -18,7 +18,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:fontFamily="@font/murine_gantari_medium"
+            android:fontFamily="@font/pixelhome_gantari_medium"
             android:format12Hour="EEEE d MMM"
             android:format24Hour="EEEE d MMM"
             android:includeFontPadding="false"
@@ -55,7 +55,7 @@
                     android:id="@+id/glance_temperature"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/murine_gantari_medium"
+                    android:fontFamily="@font/pixelhome_gantari_medium"
                     android:includeFontPadding="false"
                     android:maxLines="1"
                     android:textSize="@dimen/glance_temperature_size" />
@@ -63,8 +63,8 @@
         </LinearLayout>
     </LinearLayout>
 
-    <app.murinelauncher.widget.smartspace.GlanceChipRow
+    <app.pixelhome.widget.smartspace.GlanceChipRow
         android:id="@+id/glance_chips"
         android:layout_width="match_parent"
         android:layout_height="@dimen/glance_chip_height" />
-</app.murinelauncher.widget.smartspace.GlanceView>
+</app.pixelhome.widget.smartspace.GlanceView>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<app.murinelauncher.widget.smartspace.MurineClockView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/murine_clock_container"
+<app.pixelhome.widget.smartspace.PixelHomeClockView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pixelhome_clock_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipChildren="false"
@@ -11,21 +11,21 @@
 
     <!-- scalable view that acts as top padding, showing At a Glance's top card when enabled -->
     <include
-        android:id="@+id/murine_clock_glance"
-        layout="@layout/murine_glance_chip"
+        android:id="@+id/pixelhome_clock_glance"
+        layout="@layout/pixelhome_glance_chip"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
         android:layout_gravity="start"
         android:layout_weight="2" />
 
     <TextClock
-        android:id="@+id/murine_clock"
+        android:id="@+id/pixelhome_clock"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_gravity="start"
         android:layout_weight="11"
         android:autoSizeTextType="uniform"
-        android:fontFamily="@font/murine_gantari_medium"
+        android:fontFamily="@font/pixelhome_gantari_medium"
         android:format12Hour="h:mm"
         android:format24Hour="HH:mm"
         android:includeFontPadding="false"
@@ -37,7 +37,7 @@
         android:textSize="72sp" />
 
     <TextClock
-        android:id="@+id/murine_clock_date"
+        android:id="@+id/pixelhome_clock_date"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_gravity="start"
@@ -45,7 +45,7 @@
         android:layout_weight="3"
         android:alpha="0.85"
         android:autoSizeTextType="uniform"
-        android:fontFamily="@font/murine_gantari_medium"
+        android:fontFamily="@font/pixelhome_gantari_medium"
         android:format12Hour="EEEE MMMM d"
         android:format24Hour="EEEE MMMM d"
         android:includeFontPadding="false"
@@ -58,4 +58,4 @@
         android:maxLines="1"
         android:textColor="?attr/workspaceTextColor"
         android:textSize="16sp" />
-</app.murinelauncher.widget.smartspace.MurineClockView>
+</app.pixelhome.widget.smartspace.PixelHomeClockView>

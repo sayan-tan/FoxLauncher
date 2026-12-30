@@ -1,4 +1,4 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.app.AlertDialog
 import android.content.Context
@@ -8,8 +8,8 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.Preference
-import app.murinelauncher.backup.BackupHelper
-import app.murinelauncher.settings.common.AbstractSettingsFragment
+import app.pixelhome.backup.BackupHelper
+import app.pixelhome.settings.common.AbstractSettingsFragment
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 import com.android.launcher3.util.DisplayController
@@ -67,7 +67,7 @@ public final class SettingsMiscFragment: AbstractSettingsFragment() {
             }.show()
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_misc
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_misc
 
     override fun getPreferenceTitle(): Int? = R.string.pref_category_misc_title
 

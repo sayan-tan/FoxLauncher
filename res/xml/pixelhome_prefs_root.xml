@@ -19,7 +19,7 @@
     xmlns:launcher="http://schemas.android.com/apk/res-auto"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <app.murinelauncher.widget.WarningCardPreference
+    <app.pixelhome.widget.WarningCardPreference
         android:key="pref_default_launcher_banner"
         android:visible="false"
         app:cardIcon="@android:drawable/ic_dialog_alert"
@@ -33,13 +33,13 @@
             android:icon="@drawable/ic_settings_general"
             android:title="@string/pref_category_general_title"
             android:summary="@string/pref_category_general_desc"
-            android:fragment="app.murinelauncher.settings.SettingsGeneralFragment"/>
+            android:fragment="app.pixelhome.settings.SettingsGeneralFragment"/>
         <Preference
             android:key="pref_root_icons"
             android:icon="@drawable/ic_settings_icons"
             android:title="@string/pref_category_icons_title"
             android:summary="@string/pref_category_icons_desc"
-            android:fragment="app.murinelauncher.settings.SettingsIconsFragment"/>
+            android:fragment="app.pixelhome.settings.SettingsIconsFragment"/>
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_root_section_workspace">
@@ -48,19 +48,19 @@
             android:icon="@drawable/ic_settings_home"
             android:title="@string/pref_category_home_title"
             android:summary="@string/pref_category_home_desc"
-            android:fragment="app.murinelauncher.settings.SettingsHomeFragment"/>
+            android:fragment="app.pixelhome.settings.SettingsHomeFragment"/>
         <Preference
             android:key="pref_root_drawer"
             android:icon="@drawable/ic_settings_drawer"
             android:title="@string/pref_category_drawer_title"
             android:summary="@string/pref_category_drawer_desc"
-            android:fragment="app.murinelauncher.settings.SettingsDrawerFragment"/>
+            android:fragment="app.pixelhome.settings.SettingsDrawerFragment"/>
         <Preference
             android:key="pref_root_qsb"
             android:icon="@drawable/ic_settings_qsb"
             android:title="@string/pref_category_qsb_title"
             android:summary="@string/pref_category_qsb_desc"
-            android:fragment="app.murinelauncher.settings.SettingsQsbFragment"/>
+            android:fragment="app.pixelhome.settings.SettingsQsbFragment"/>
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_root_section_system">
@@ -69,7 +69,7 @@
             android:icon="@drawable/ic_settings_misc"
             android:title="@string/pref_category_misc_title"
             android:summary="@string/pref_category_misc_desc"
-            android:fragment="app.murinelauncher.settings.SettingsMiscFragment"/>
+            android:fragment="app.pixelhome.settings.SettingsMiscFragment"/>
     </PreferenceCategory>
 
 </androidx.preference.PreferenceScreen>

@@ -1,4 +1,4 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.accessibilityservice.AccessibilityService
 import android.app.admin.DevicePolicyManager
@@ -14,11 +14,11 @@ import androidx.annotation.RequiresApi
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
-import app.murinelauncher.receiver.ScreenOffAdminReceiver
-import app.murinelauncher.widget.radio.RadioGroupPreference
-import app.murinelauncher.widget.smartspace.SmartspaceMode
-import app.murinelauncher.service.MurineAccessibilityService
-import app.murinelauncher.settings.common.AbstractSettingsFragment
+import app.pixelhome.receiver.ScreenOffAdminReceiver
+import app.pixelhome.widget.radio.RadioGroupPreference
+import app.pixelhome.widget.smartspace.SmartspaceMode
+import app.pixelhome.service.PixelHomeAccessibilityService
+import app.pixelhome.settings.common.AbstractSettingsFragment
 import com.android.launcher3.Flags
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherPrefs
@@ -42,9 +42,9 @@ public final class SettingsHomeFragment: AbstractSettingsFragment() {
 
         @JvmStatic @RequiresApi(Build.VERSION_CODES.P)
         fun requestAccessibilityPermission(context: Context): Boolean {
-            if (!Private.isAccessibilityServiceEnabled(context, MurineAccessibilityService::class.java)) {
+            if (!Private.isAccessibilityServiceEnabled(context, PixelHomeAccessibilityService::class.java)) {
                 val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
-                    val componentName = ComponentName(context, MurineAccessibilityService::class.java).flattenToString()
+                    val componentName = ComponentName(context, PixelHomeAccessibilityService::class.java).flattenToString()
                     putExtra(":settings:fragment_args_key", componentName)
                     putExtra(":settings:show_fragment_args_key", componentName)
                     putExtra("android.intent.extra.COMPONENT_NAME", componentName)
@@ -57,7 +57,7 @@ public final class SettingsHomeFragment: AbstractSettingsFragment() {
         }
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_home
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_home
 
     override fun getPreferenceTitle(): Int? = R.string.pref_category_home_title
 

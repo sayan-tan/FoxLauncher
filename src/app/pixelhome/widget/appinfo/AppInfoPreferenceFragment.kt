@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.appinfo
+package app.pixelhome.widget.appinfo
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -26,9 +26,9 @@ import app.lawnchair.icons.getCustomInstanceLabelForId
 import app.lawnchair.icons.getCustomLabelForKey
 import app.lawnchair.icons.setCustomInstanceLabelForId
 import app.lawnchair.icons.setCustomLabelForKey
-import app.murinelauncher.icons.IconPackManager
-import app.murinelauncher.icons.IconPackManager.IconPackInfo
-import app.murinelauncher.widget.radio.RadioGroupBottomSheet
+import app.pixelhome.icons.IconPackManager
+import app.pixelhome.icons.IconPackManager.IconPackInfo
+import app.pixelhome.widget.radio.RadioGroupBottomSheet
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.R
 import com.android.launcher3.Utilities

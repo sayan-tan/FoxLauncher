@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.appinfo
+package app.pixelhome.widget.appinfo
 
 import android.content.Context
 import android.util.AttributeSet

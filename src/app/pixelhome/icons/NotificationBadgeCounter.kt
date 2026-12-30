@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package app.murinelauncher.icons
+package app.pixelhome.icons
 
 import android.graphics.Bitmap
 import android.graphics.Canvas

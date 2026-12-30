@@ -9,7 +9,7 @@
         style="@style/ExpressiveSelectorWithWidgetPreferenceExtraWidgetImageStyle"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:background="@drawable/murine_search_btn_ripple" />
+        android:background="@drawable/pixelhome_search_btn_ripple" />
 
     <View
         style="@style/ExpressiveSelectorWithWidgetPreferenceExtraWidgetDividerStyle"

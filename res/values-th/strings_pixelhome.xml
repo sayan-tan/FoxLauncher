@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">ปัดลงเพื่อดูการแจ้งเตือน</string>
     <string name="pref_swipe_down_notifications_summary">ปัดลงบนหน้าจอหลักเพื่อเปิดแผงการแจ้งเตือน</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">ค้นหา…</string>
-    <string name="murine_search_hint_provider">ค้นหาด้วย %1$s</string>
-    <string name="murine_search_hint_generic">ค้นหาบนเว็บ</string>
-    <string name="murine_search_button_desc">ค้นหา</string>
-    <string name="murine_voice_search_desc">ค้นหาด้วยเสียง</string>
-    <string name="murine_voice_search_prompt">พูดได้เลย...</string>
-    <string name="murine_lens_desc">ค้นหาด้วยภาพ</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">ค้นหา…</string>
+    <string name="pixelhome_search_hint_provider">ค้นหาด้วย %1$s</string>
+    <string name="pixelhome_search_hint_generic">ค้นหาบนเว็บ</string>
+    <string name="pixelhome_search_button_desc">ค้นหา</string>
+    <string name="pixelhome_voice_search_desc">ค้นหาด้วยเสียง</string>
+    <string name="pixelhome_voice_search_prompt">พูดได้เลย...</string>
+    <string name="pixelhome_lens_desc">ค้นหาด้วยภาพ</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">แสดงแถบค้นหา</string>
     <string name="pref_qsb_search_provider_title">ผู้ให้บริการค้นหา</string>
     <string name="pref_qsb_provider_apps_only">เฉพาะแอป</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">การดำเนินการนี้จะลบคำค้นหาที่บันทึกไว้ทั้งหมดอย่างถาวร</string>
     <string name="pref_qsb_clear_history_toast">ล้างประวัติการค้นหาแล้ว</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">นาฬิกา</string>
     <string name="smartspace_mode_disabled">ปิดใช้งาน</string>
     <string name="pref_smartspace_title">วิดเจ็ตหน้าจอแรก</string>

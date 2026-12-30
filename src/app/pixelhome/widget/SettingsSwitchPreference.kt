@@ -1,4 +1,4 @@
-package app.murinelauncher.widget
+package app.pixelhome.widget
 
 import android.content.Context
 import android.content.res.ColorStateList
@@ -26,7 +26,7 @@ class SettingsSwitchPreference(context: Context, attrs: AttributeSet?) : SwitchP
         frame.orientation = LinearLayout.HORIZONTAL
         frame.gravity = Gravity.CENTER_VERTICAL
         val button = frame.findViewById(R.id.pref_settings_button)
-            ?: LayoutInflater.from(context).inflate(R.layout.murine_pref_widget_settings, frame, false)
+            ?: LayoutInflater.from(context).inflate(R.layout.pixelhome_pref_widget_settings, frame, false)
                 .also { frame.addView(it, 0) }.findViewById<View>(R.id.pref_settings_button).apply {
                     // The settings theme's highlight is plain white below Android 12: the app info sheet's 10% of the text color instead
                     val text = (holder.findViewById(android.R.id.title) as TextView).currentTextColor

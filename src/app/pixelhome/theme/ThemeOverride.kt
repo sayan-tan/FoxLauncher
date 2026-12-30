@@ -1,9 +1,9 @@
-package app.murinelauncher.theme
+package app.pixelhome.theme
 
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
-import app.murinelauncher.settings.SettingsGeneralFragment
+import app.pixelhome.settings.SettingsGeneralFragment
 import androidx.appcompat.app.AppCompatDelegate
 import com.android.launcher3.LauncherFiles
 import com.android.launcher3.Utilities

@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Sveip ned for varsler</string>
     <string name="pref_swipe_down_notifications_summary">Sveip ned på startskjermen for å åpne varselpanelet</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Søk …</string>
-    <string name="murine_search_hint_provider">Søk med %1$s</string>
-    <string name="murine_search_hint_generic">Søk på nettet</string>
-    <string name="murine_search_button_desc">Søk</string>
-    <string name="murine_voice_search_desc">Talesøk</string>
-    <string name="murine_voice_search_prompt">Snakk nå …</string>
-    <string name="murine_lens_desc">Visuelt søk</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Søk …</string>
+    <string name="pixelhome_search_hint_provider">Søk med %1$s</string>
+    <string name="pixelhome_search_hint_generic">Søk på nettet</string>
+    <string name="pixelhome_search_button_desc">Søk</string>
+    <string name="pixelhome_voice_search_desc">Talesøk</string>
+    <string name="pixelhome_voice_search_prompt">Snakk nå …</string>
+    <string name="pixelhome_lens_desc">Visuelt søk</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Vis søkefelt</string>
     <string name="pref_qsb_search_provider_title">Søkeleverandør</string>
     <string name="pref_qsb_provider_apps_only">Bare apper</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Dette fjerner alle lagrede søk permanent.</string>
     <string name="pref_qsb_clear_history_toast">Søkehistorikken er tømt</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Klokke</string>
     <string name="smartspace_mode_disabled">Deaktivert</string>
     <string name="pref_smartspace_title">Modul på første skjerm</string>

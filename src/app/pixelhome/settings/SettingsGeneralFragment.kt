@@ -1,12 +1,12 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.util.Log
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
-import app.murinelauncher.graphics.WorkspaceBlurUtils
-import app.murinelauncher.settings.common.AbstractSettingsFragment
-import app.murinelauncher.icons.IconPackManager
-import app.murinelauncher.theme.ThemeOverride
+import app.pixelhome.graphics.WorkspaceBlurUtils
+import app.pixelhome.settings.common.AbstractSettingsFragment
+import app.pixelhome.icons.IconPackManager
+import app.pixelhome.theme.ThemeOverride
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
@@ -22,7 +22,7 @@ public final class SettingsGeneralFragment: AbstractSettingsFragment() {
         const val APP_INFO_SHEET: String = "pref_app_info_sheet"
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_general
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_general
 
     override fun getPreferenceTitle(): Int? = R.string.pref_category_general_title
 

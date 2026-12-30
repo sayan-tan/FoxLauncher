@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.radio
+package app.pixelhome.widget.radio
 
 import android.content.Context
 import android.content.res.ColorStateList

@@ -35,7 +35,7 @@
         launcher:logIdOn="615"
         launcher:logIdOff="616" />
 
-    <app.murinelauncher.widget.WarningCardPreference
+    <app.pixelhome.widget.WarningCardPreference
         android:key="pref_blur_warning"
         android:visible="false"
         app:formatHtml="true"

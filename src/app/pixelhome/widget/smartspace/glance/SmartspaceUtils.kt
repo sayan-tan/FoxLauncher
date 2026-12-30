@@ -1,5 +1,5 @@
 // Adapted from Lawnchair (https://github.com/LawnchairLauncher/lawnchair), Copyright (C) 2024 Lawnchair, Apache 2.0
-package app.murinelauncher.widget.smartspace.glance
+package app.pixelhome.widget.smartspace.glance
 
 import android.app.PendingIntent
 import android.content.res.Resources

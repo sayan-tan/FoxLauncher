@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.search
+package app.pixelhome.widget.search
 
 import android.content.Context
 import android.content.Intent
@@ -7,7 +7,7 @@ import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
 
 /**
- * Configurable search providers for the Murine search bar.
+ * Configurable search providers for the PixelHome search bar.
  * Each provider defines a name, search URL template, and optional homepage.
  */
 enum class SearchProvider(
@@ -20,55 +20,55 @@ enum class SearchProvider(
         displayName = "Apps only",
         searchUrlTemplate = "",
         homepageUrl = "",
-        iconRes = R.drawable.ic_murine_search_provider_apps
+        iconRes = R.drawable.ic_pixelhome_search_provider_apps
     ),
     CUSTOM(
         displayName = "Custom",
         searchUrlTemplate = "",
         homepageUrl = "",
-        iconRes = R.drawable.ic_murine_search_provider_custom
+        iconRes = R.drawable.ic_pixelhome_search_provider_custom
     ),
     GOOGLE(
         displayName = "Google",
         searchUrlTemplate = "https://www.google.com/search?q=%s",
         homepageUrl = "https://www.google.com",
-        iconRes = R.drawable.ic_murine_search_provider_google
+        iconRes = R.drawable.ic_pixelhome_search_provider_google
     ),
     DUCKDUCKGO(
         displayName = "DuckDuckGo",
         searchUrlTemplate = "https://duckduckgo.com/?q=%s",
         homepageUrl = "https://duckduckgo.com",
-        iconRes = R.drawable.ic_murine_search_provider_duck
+        iconRes = R.drawable.ic_pixelhome_search_provider_duck
     ),
     STARTPAGE(
         displayName = "Startpage",
         searchUrlTemplate = "https://www.startpage.com/do/dsearch?query=%s",
         homepageUrl = "https://www.startpage.com",
-        iconRes = R.drawable.ic_murine_search_provider_startpage
+        iconRes = R.drawable.ic_pixelhome_search_provider_startpage
     ),
     QWANT(
         displayName = "Qwant",
         searchUrlTemplate = "https://www.qwant.com/?q=%s",
         homepageUrl = "https://www.qwant.com",
-        iconRes = R.drawable.ic_murine_search_provider_qwant
+        iconRes = R.drawable.ic_pixelhome_search_provider_qwant
     ),
     ECOSIA(
         displayName = "Ecosia",
         searchUrlTemplate = "https://www.ecosia.org/search?q=%s",
         homepageUrl = "https://www.ecosia.org",
-        iconRes = R.drawable.ic_murine_search_provider_ecosia
+        iconRes = R.drawable.ic_pixelhome_search_provider_ecosia
     ),
     BRAVE(
         displayName = "Brave Search",
         searchUrlTemplate = "https://search.brave.com/search?q=%s",
         homepageUrl = "https://search.brave.com",
-        iconRes = R.drawable.ic_murine_search_provider_brave
+        iconRes = R.drawable.ic_pixelhome_search_provider_brave
     ),
     BING(
         displayName = "Bing",
         searchUrlTemplate = "https://www.bing.com/search?q=%s",
         homepageUrl = "https://www.bing.com",
-        iconRes = R.drawable.ic_murine_search_provider_bing
+        iconRes = R.drawable.ic_pixelhome_search_provider_bing
     );
 
     /** False for [APPS_ONLY], which never leaves the launcher. */

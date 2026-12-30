@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.search
+package app.pixelhome.widget.search
 
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -27,9 +27,9 @@ import com.android.launcher3.R
 import com.android.launcher3.views.ActivityContext
 
 /**
- * Material You QPR3-style search bar for the Murine launcher.
+ * Material You QPR3-style search bar for the PixelHome launcher.
  */
-class MurineSearchBarView @JvmOverloads constructor(
+class PixelHomeSearchBarView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
@@ -51,19 +51,19 @@ class MurineSearchBarView @JvmOverloads constructor(
         SearchProvider.load(context)
         clipChildren = false
         clipToPadding = false
-        LayoutInflater.from(context).inflate(R.layout.murine_search_bar, this, true)
-        searchPrompt = context.resources.getString(R.string.murine_voice_search_prompt)
+        LayoutInflater.from(context).inflate(R.layout.pixelhome_search_bar, this, true)
+        searchPrompt = context.resources.getString(R.string.pixelhome_voice_search_prompt)
 
-        containerBg = findViewById<View>(R.id.murine_search_container_bg)
-        barBg = findViewById<View>(R.id.murine_search_bar_bg)
-        circleBg = findViewById<View>(R.id.murine_search_circle_bg)
+        containerBg = findViewById<View>(R.id.pixelhome_search_container_bg)
+        barBg = findViewById<View>(R.id.pixelhome_search_bar_bg)
+        circleBg = findViewById<View>(R.id.pixelhome_search_circle_bg)
 
-        searchLogo = findViewById(R.id.murine_search_logo)
-        searchHint = findViewById(R.id.murine_search_hint)
-        micButton = findViewById(R.id.murine_search_mic_btn)
-        lensButton = findViewById(R.id.murine_search_lens_btn)
-        assistantSearchButton = findViewById(R.id.murine_assistant_search_btn)
-        searchPlate = findViewById(R.id.murine_search_plate)
+        searchLogo = findViewById(R.id.pixelhome_search_logo)
+        searchHint = findViewById(R.id.pixelhome_search_hint)
+        micButton = findViewById(R.id.pixelhome_search_mic_btn)
+        lensButton = findViewById(R.id.pixelhome_search_lens_btn)
+        assistantSearchButton = findViewById(R.id.pixelhome_assistant_search_btn)
+        searchPlate = findViewById(R.id.pixelhome_search_plate)
 
         refreshProvider()
         setupClickListeners()
@@ -73,9 +73,9 @@ class MurineSearchBarView @JvmOverloads constructor(
         searchHint.text = if (SearchProvider.current == SearchProvider.APPS_ONLY)
             context.getString(R.string.all_apps_search_bar_hint)
         else if (SearchProvider.current == SearchProvider.CUSTOM)
-            context.getString(R.string.murine_search_hint_generic)
+            context.getString(R.string.pixelhome_search_hint_generic)
         else context.getString(
-            R.string.murine_search_hint_provider,
+            R.string.pixelhome_search_hint_provider,
             SearchProvider.current.displayName
         )
     }
@@ -93,7 +93,7 @@ class MurineSearchBarView @JvmOverloads constructor(
 
     private fun openSearch() {
         val launcher = ActivityContext.lookupContext<Launcher>(context)
-        MurineSearchBoxView.show(launcher)
+        PixelHomeSearchBoxView.show(launcher)
     }
 
     private fun openVoiceSearch() {
@@ -239,6 +239,6 @@ class MurineSearchBarView @JvmOverloads constructor(
     companion object {
         val DECELERATE_OUTER: Interpolator = DecelerateInterpolator(0.8f)
         val DECELERATE_INNER: Interpolator = DecelerateInterpolator(0.9f)
-        const val TAG = "MurineSearchBar"
+        const val TAG = "PixelHomeSearchBar"
     }
 }

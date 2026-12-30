@@ -1,4 +1,4 @@
-package app.murinelauncher.settings.hiddenapps
+package app.pixelhome.settings.hiddenapps
 
 import android.Manifest
 import android.annotation.ChecksSdkIntAtLeast
@@ -18,7 +18,7 @@ import com.android.launcher3.Utilities
  * and no other member of this object is reached.
  */
 object AppLock {
-    private const val TAG = "MurineAppLock"
+    private const val TAG = "PixelHomeAppLock"
 
     /**
      * Feature probe: App Lock API support;

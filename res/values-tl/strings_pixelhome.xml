@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">Mag-swipe pababa para sa mga notification</string>
     <string name="pref_swipe_down_notifications_summary">Mag-swipe pababa sa home screen para buksan ang notification shade</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">Maghanap…</string>
-    <string name="murine_search_hint_provider">Maghanap gamit ang %1$s</string>
-    <string name="murine_search_hint_generic">Maghanap sa web</string>
-    <string name="murine_search_button_desc">Maghanap</string>
-    <string name="murine_voice_search_desc">Paghahanap sa pamamagitan ng boses</string>
-    <string name="murine_voice_search_prompt">Magsalita na...</string>
-    <string name="murine_lens_desc">Visual na paghahanap</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">Maghanap…</string>
+    <string name="pixelhome_search_hint_provider">Maghanap gamit ang %1$s</string>
+    <string name="pixelhome_search_hint_generic">Maghanap sa web</string>
+    <string name="pixelhome_search_button_desc">Maghanap</string>
+    <string name="pixelhome_voice_search_desc">Paghahanap sa pamamagitan ng boses</string>
+    <string name="pixelhome_voice_search_prompt">Magsalita na...</string>
+    <string name="pixelhome_lens_desc">Visual na paghahanap</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">Ipakita ang search bar</string>
     <string name="pref_qsb_search_provider_title">Search provider</string>
     <string name="pref_qsb_provider_apps_only">Mga app lang</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">Permanenteng aalisin nito ang lahat ng naka-save na hinanap.</string>
     <string name="pref_qsb_clear_history_toast">Na-clear ang kasaysayan ng paghahanap</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">Orasan</string>
     <string name="smartspace_mode_disabled">Naka-disable</string>
     <string name="pref_smartspace_title">Widget sa unang screen</string>

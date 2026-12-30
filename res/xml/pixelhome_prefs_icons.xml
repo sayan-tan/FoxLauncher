@@ -38,13 +38,13 @@
             android:icon="@drawable/ic_settings_icon_pack"
             android:title="@string/pref_category_icon_pack_title"
             android:summary="@string/pref_category_icon_pack_summary"
-            android:fragment="app.murinelauncher.settings.SettingsIconPackFragment" />
-        <app.murinelauncher.widget.radio.RadioGroupPreference
+            android:fragment="app.pixelhome.settings.SettingsIconPackFragment" />
+        <app.pixelhome.widget.radio.RadioGroupPreference
             android:key="pref_icon_shape"
             android:title="@string/pref_icon_shape_title"
             app:iconPosition="end"
             app:iconTint="@color/settingslib_materialColorOnSurfaceVariant" />
-        <app.murinelauncher.widget.radio.RadioGroupPreference
+        <app.pixelhome.widget.radio.RadioGroupPreference
             android:key="pref_adaptive_icons"
             android:title="@string/pref_adaptive_icons_title"
             android:summary="@string/pref_adaptive_icons_summary"
@@ -55,14 +55,14 @@
             android:summary="@string/pref_themed_icons_summary"
             android:persistent="true"
             android:defaultValue="false" />
-        <app.murinelauncher.widget.radio.RadioGroupPreference
+        <app.pixelhome.widget.radio.RadioGroupPreference
             android:key="pref_label_visibility_mode"
             android:title="@string/pref_label_visibility_title"
             app:showPreviewIcon="false" />
         <com.android.settingslib.widget.ExpandablePreference
             android:title="@string/pref_group_icon_scale_title"
             android:summary="@string/pref_group_icon_scale_desc">
-            <app.murinelauncher.widget.CustomSeekBarPreference
+            <app.pixelhome.widget.CustomSeekBarPreference
                 android:title="@string/pref_label_icon_size"
                 android:key="pref_icon_bitmap_size"
                 android:defaultValue="100"
@@ -72,8 +72,8 @@
                 app:tickInterval="50"
                 app:absoluteTickInterval="true"
                 app:showTicks="true">
-            </app.murinelauncher.widget.CustomSeekBarPreference>
-            <app.murinelauncher.widget.CustomSeekBarPreference
+            </app.pixelhome.widget.CustomSeekBarPreference>
+            <app.pixelhome.widget.CustomSeekBarPreference
                 android:title="@string/pref_label_icon_label_size"
                 android:key="pref_icon_label_size"
                 android:defaultValue="100"
@@ -83,7 +83,7 @@
                 app:tickInterval="50"
                 app:absoluteTickInterval="true"
                 app:showTicks="true">
-            </app.murinelauncher.widget.CustomSeekBarPreference>
+            </app.pixelhome.widget.CustomSeekBarPreference>
         </com.android.settingslib.widget.ExpandablePreference>
     </PreferenceCategory>
 </androidx.preference.PreferenceScreen>

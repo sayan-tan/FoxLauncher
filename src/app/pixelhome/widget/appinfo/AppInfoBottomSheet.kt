@@ -1,4 +1,4 @@
-package app.murinelauncher.widget.appinfo
+package app.pixelhome.widget.appinfo
 
 import android.content.ComponentName
 import android.content.Context
@@ -24,7 +24,7 @@ import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.model.data.WorkspaceItemInfo
 import com.android.launcher3.util.PackageManagerHelper
 import com.android.launcher3.views.AbstractSlideInView
-import app.murinelauncher.settings.hiddenapps.AppLock
+import app.pixelhome.settings.hiddenapps.AppLock
 
 /**
  * Bottom sheet showing app information: package, version, last update, source, and icon pack;

@@ -6,7 +6,7 @@
     android:background="@drawable/glance_chip_background"
     android:drawablePadding="6dp"
     android:ellipsize="end"
-    android:fontFamily="@font/murine_gantari_medium"
+    android:fontFamily="@font/pixelhome_gantari_medium"
     android:gravity="center_vertical"
     android:includeFontPadding="false"
     android:maxLines="1"

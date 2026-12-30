@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <app.murinelauncher.widget.radio.RadioGroupPreference
+    <app.pixelhome.widget.radio.RadioGroupPreference
         android:key="pref_glance_provider"
         android:title="@string/app_info_source"
         android:persistent="true"
@@ -19,7 +19,7 @@
     <com.android.settingslib.widget.SpacePreference
         android:layout_height="12dp" />
 
-    <app.murinelauncher.widget.CustomSeekBarPreference
+    <app.pixelhome.widget.CustomSeekBarPreference
         android:key="pref_glance_alpha"
         android:title="@string/pref_group_qsb_transparency"
         android:defaultValue="85"

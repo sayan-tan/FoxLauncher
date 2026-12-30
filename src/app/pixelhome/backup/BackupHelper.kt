@@ -1,4 +1,4 @@
-package app.murinelauncher.backup
+package app.pixelhome.backup
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -7,7 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.annotation.WorkerThread
-import app.murinelauncher.icons.IconPackManager
+import app.pixelhome.icons.IconPackManager
 import com.android.launcher3.LauncherFiles
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.LauncherSettings
@@ -28,8 +28,8 @@ import java.util.zip.ZipInputStream
 object BackupHelper {
 
     private const val TAG = "BackupHelper"
-    private const val STAGING_DIR = "murine_restore_staging"
-    private const val TMP_PREFS = "murine_backup_tmp_prefs"
+    private const val STAGING_DIR = "pixelhome_restore_staging"
+    private const val TMP_PREFS = "pixelhome_backup_tmp_prefs"
     private const val DOWNGRADE_JSON = "downgrade_schema.json"
     private const val MAIN_PREFS_XML = LauncherFiles.SHARED_PREFERENCES_KEY + ".xml"
     // Current implementation only supports level 1 to 4, default is 2

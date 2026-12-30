@@ -26,7 +26,7 @@
     <com.android.settingslib.widget.SpacePreference
         android:layout_height="@dimen/settingslib_expressive_space_small4" />
 
-    <app.murinelauncher.widget.radio.RadioGroupPreference
+    <app.pixelhome.widget.radio.RadioGroupPreference
         android:key="qsb_search_provider"
         android:title="@string/pref_qsb_search_provider_title"
         android:persistent="true"
@@ -52,7 +52,7 @@
                 android:title="@string/pref_qsb_box_blur"
                 android:summary="@string/pref_qsb_box_blur_desc"
                 android:persistent="true" />
-            <app.murinelauncher.widget.CustomSeekBarPreference
+            <app.pixelhome.widget.CustomSeekBarPreference
                 android:title="@string/pref_qsb_bar_alpha"
                 android:summary="@string/pref_group_qsb_transparency"
                 android:key="qsb_bar_alpha"
@@ -63,9 +63,9 @@
                 app:tickInterval="5"
                 app:showIncrementButtons="true"
                 app:showTicks="true">
-            </app.murinelauncher.widget.CustomSeekBarPreference>
+            </app.pixelhome.widget.CustomSeekBarPreference>
 
-            <app.murinelauncher.widget.CustomSeekBarPreference
+            <app.pixelhome.widget.CustomSeekBarPreference
                 android:title="@string/pref_qsb_box_alpha"
                 android:key="qsb_box_alpha"
                 android:summary="@string/pref_group_qsb_transparency"
@@ -76,10 +76,10 @@
                 app:tickInterval="5"
                 app:showIncrementButtons="true"
                 app:showTicks="true">
-            </app.murinelauncher.widget.CustomSeekBarPreference>
+            </app.pixelhome.widget.CustomSeekBarPreference>
         </com.android.settingslib.widget.ExpandablePreference>
 
-        <app.murinelauncher.widget.WarningCardPreference
+        <app.pixelhome.widget.WarningCardPreference
             android:key="pref_blur_warning"
             android:visible="false"
             app:formatHtml="true"
@@ -90,7 +90,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_subcategory_persistency">
-        <app.murinelauncher.widget.CustomSeekBarPreference
+        <app.pixelhome.widget.CustomSeekBarPreference
             android:key="qsb_history_size"
             android:title="@string/pref_qsb_history_size_title"
             android:summary="@string/pref_qsb_history_size_summary"
@@ -103,7 +103,7 @@
 
         <Preference
             android:key="qsb_clear_history"
-            android:icon="@drawable/ic_murine_delete"
+            android:icon="@drawable/ic_pixelhome_delete"
             android:title="@string/pref_qsb_clear_history_title"
             android:summary="@string/pref_qsb_clear_history_summary" />
     </PreferenceCategory>

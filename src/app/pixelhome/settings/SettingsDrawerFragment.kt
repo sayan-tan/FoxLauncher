@@ -1,12 +1,12 @@
-package app.murinelauncher.settings
+package app.pixelhome.settings
 
 import android.util.Log
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
-import app.murinelauncher.graphics.WorkspaceBlurUtils
-import app.murinelauncher.settings.common.AbstractSettingsFragment
-import app.murinelauncher.settings.hiddenapps.AppLock
-import app.murinelauncher.widget.CustomSeekBarPreference
+import app.pixelhome.graphics.WorkspaceBlurUtils
+import app.pixelhome.settings.common.AbstractSettingsFragment
+import app.pixelhome.settings.hiddenapps.AppLock
+import app.pixelhome.widget.CustomSeekBarPreference
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
@@ -26,7 +26,7 @@ public final class SettingsDrawerFragment: AbstractSettingsFragment() {
         const val PREF_HIDDEN_APPS: String = "pref_hidden_apps"
     }
 
-    override fun getPreferenceScreenResId() = R.xml.murine_prefs_drawer
+    override fun getPreferenceScreenResId() = R.xml.pixelhome_prefs_drawer
 
     override fun getPreferenceTitle(): Int? = R.string.pref_category_drawer_title
 
@@ -105,7 +105,7 @@ public final class SettingsDrawerFragment: AbstractSettingsFragment() {
                 return true
             }
             DRAWER_PADDING -> {
-                // For now only affects murine_drawer_padding_phone, it is displayed differently on tablets and would scale the whole sheet
+                // For now only affects pixelhome_drawer_padding_phone, it is displayed differently on tablets and would scale the whole sheet
                 return InvariantDeviceProfile.INSTANCE.get(requireContext()).deviceType != InvariantDeviceProfile.TYPE_TABLET
             }
             PREF_HIDDEN_APPS -> {

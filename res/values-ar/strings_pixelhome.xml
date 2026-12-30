@@ -92,15 +92,15 @@
     <string name="pref_swipe_down_notifications_title">التمرير لأسفل للإشعارات</string>
     <string name="pref_swipe_down_notifications_summary">مرّر لأسفل على الشاشة الرئيسية لفتح لوحة الإشعارات</string>
 
-    <!-- Murine search bar -->
-    <string name="murine_search_hint">بحث…</string>
-    <string name="murine_search_hint_provider">البحث باستخدام %1$s</string>
-    <string name="murine_search_hint_generic">البحث على الويب</string>
-    <string name="murine_search_button_desc">بحث</string>
-    <string name="murine_voice_search_desc">البحث الصوتي</string>
-    <string name="murine_voice_search_prompt">تحدث الآن...</string>
-    <string name="murine_lens_desc">البحث المرئي</string>
-    <!-- Murine search bar preferences -->
+    <!-- PixelHome search bar -->
+    <string name="pixelhome_search_hint">بحث…</string>
+    <string name="pixelhome_search_hint_provider">البحث باستخدام %1$s</string>
+    <string name="pixelhome_search_hint_generic">البحث على الويب</string>
+    <string name="pixelhome_search_button_desc">بحث</string>
+    <string name="pixelhome_voice_search_desc">البحث الصوتي</string>
+    <string name="pixelhome_voice_search_prompt">تحدث الآن...</string>
+    <string name="pixelhome_lens_desc">البحث المرئي</string>
+    <!-- PixelHome search bar preferences -->
     <string name="pref_qsb_show_search_bar_title">إظهار شريط البحث</string>
     <string name="pref_qsb_search_provider_title">محرك البحث</string>
     <string name="pref_qsb_provider_apps_only">التطبيقات فقط</string>
@@ -119,7 +119,7 @@
     <string name="pref_qsb_clear_history_confirm_message">ستتم إزالة جميع عمليات البحث المحفوظة نهائيًا.</string>
     <string name="pref_qsb_clear_history_toast">تم مسح سجل البحث</string>
 
-    <!-- Murine smartspace / clock widget -->
+    <!-- PixelHome smartspace / clock widget -->
     <string name="smartspace_mode_clock">الساعة</string>
     <string name="smartspace_mode_disabled">معطّل</string>
     <string name="pref_smartspace_title">أداة الشاشة الأولى</string>
