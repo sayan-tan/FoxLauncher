@@ -13,6 +13,7 @@ import android.widget.LinearLayout
 import android.widget.TextClock
 import android.widget.TextView
 import androidx.core.view.children
+import app.pixelhome.theme.FontOverride
 import app.pixelhome.widget.smartspace.glance.GlanceCard
 import app.pixelhome.widget.smartspace.glance.SmartspaceProvider
 import com.android.launcher3.LauncherPrefChangeListener
@@ -46,10 +47,11 @@ class PixelHomeClockView @JvmOverloads constructor(
 
     override fun onFinishInflate() {
         super.onFinishInflate()
-        clockView = findViewById(R.id.pixelhome_clock)
-        dateText = findViewById(R.id.pixelhome_clock_date)
+        clockView = findViewById<TextClock>(R.id.pixelhome_clock)?.also { FontOverride.applyTypeface(it) }
+        dateText = findViewById<TextClock>(R.id.pixelhome_clock_date)?.also { FontOverride.applyTypeface(it) }
         // The glance chip, without its chip: looks like the date
         glance = findViewById<TextView>(R.id.pixelhome_clock_glance)?.apply {
+            FontOverride.applyTypeface(this)
             background = null
             setPaddingRelative(0, 0, 0, 0)
             dateText?.let { setShadowLayer(it.shadowRadius, it.shadowDx, it.shadowDy, it.shadowColor); alpha = it.alpha }
