@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.library'
-//    alias(libs.plugins.google.protobuf)
 }
 
 android {
@@ -24,9 +23,6 @@ android {
     sourceSets {
         main {
             aidl.srcDirs = ['src/main/java']
-//            proto {
-//                srcDirs = ['src/main/java']
-//            }
         }
     }
 }

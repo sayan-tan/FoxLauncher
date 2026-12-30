@@ -44,11 +44,4 @@
         app:cardBackgroundColor="@color/settingslib_colorBackgroundLevel_medium"
         app:cardContentColor="@color/settingslib_materialColorOnSurface" />
 
-    <SwitchPreferenceCompat
-        android:key="pref_app_info_sheet"
-        android:title="@string/pref_app_info_sheet_title"
-        android:summaryOn="@string/pref_app_info_sheet_summary_on"
-        android:summaryOff="@string/pref_app_info_sheet_summary_off"
-        android:defaultValue="true" />
-
 </androidx.preference.PreferenceScreen>

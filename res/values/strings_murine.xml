@@ -28,6 +28,16 @@
     <string name="pref_subcategory_options">Options</string>
     <string name="pref_subcategory_backup">Backup</string>
 
+    <string name="pref_root_section_look_and_feel">Look &amp; feel</string>
+    <string name="pref_root_section_workspace">Workspace</string>
+    <string name="pref_root_section_system">System</string>
+    <string name="pref_default_launcher_banner">Not set as default launcher. Tap to change.</string>
+    <string name="pref_summary_blur_on">Blur on</string>
+    <string name="pref_summary_themed_icons_on">Themed icons</string>
+    <string name="pref_summary_grid_format">%1$d×%2$d grid</string>
+    <string name="pref_summary_hidden_apps_count">%1$d hidden</string>
+    <string name="pref_summary_qsb_off">Off</string>
+
     <string name="backup_export_title">Export backup</string>
     <string name="backup_export_desc">Save layout, widgets and settings</string>
     <string name="backup_export_done">Backup saved</string>

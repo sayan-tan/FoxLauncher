@@ -5,6 +5,7 @@ import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import app.murinelauncher.graphics.WorkspaceBlurUtils
 import app.murinelauncher.settings.common.AbstractSettingsFragment
+import app.murinelauncher.settings.hiddenapps.AppLock
 import app.murinelauncher.widget.CustomSeekBarPreference
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherPrefs
@@ -22,6 +23,7 @@ public final class SettingsDrawerFragment: AbstractSettingsFragment() {
         const val GRID_SIZE_WIDTH_DRAWER_OVERRIDE: String = "pref_grid_size_width_drawer_override"
         const val DRAWER_PADDING: String = "pref_drawer_padding"
         const val SEARCH_AUTOFOCUS: String = "pref_drawer_search_autofocus"
+        const val PREF_HIDDEN_APPS: String = "pref_hidden_apps"
     }
 
     override fun getPreferenceScreenResId() = R.xml.murine_prefs_drawer
@@ -105,6 +107,10 @@ public final class SettingsDrawerFragment: AbstractSettingsFragment() {
             DRAWER_PADDING -> {
                 // For now only affects murine_drawer_padding_phone, it is displayed differently on tablets and would scale the whole sheet
                 return InvariantDeviceProfile.INSTANCE.get(requireContext()).deviceType != InvariantDeviceProfile.TYPE_TABLET
+            }
+            PREF_HIDDEN_APPS -> {
+                if (AppLock.hasApi) preference.setTitle(R.string.pref_category_hidden_locked_apps_title)
+                return true
             }
             BLUR_WARNING -> return true
             else -> return true
