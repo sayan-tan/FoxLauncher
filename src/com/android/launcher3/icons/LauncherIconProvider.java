@@ -31,10 +31,10 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Log;
 
-import app.murinelauncher.icons.IconPackManager;
-import app.murinelauncher.settings.prefs.AdaptiveIcons;
-import app.murinelauncher.util.ResourceUtilsKt;
-import app.murinelauncher.theme.ThemeOverride;
+import app.pixelhome.icons.IconPackManager;
+import app.pixelhome.settings.prefs.AdaptiveIcons;
+import app.pixelhome.util.ResourceUtilsKt;
+import app.pixelhome.theme.ThemeOverride;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;

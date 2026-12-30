@@ -156,7 +156,7 @@ constructor(
             }
         }
 
-        // Murine smartspace mode changes
+        // PixelHome smartspace mode changes
         val smartspaceModeChanges = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (LauncherPrefs.SMARTSPACE_MODE.sharedPrefKey == key) model.forceReload()
         }

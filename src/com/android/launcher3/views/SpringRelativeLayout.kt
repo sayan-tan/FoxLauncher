@@ -6,7 +6,7 @@ import android.util.AttributeSet
 import android.widget.EdgeEffect
 import android.widget.RelativeLayout
 import androidx.recyclerview.widget.RecyclerView
-import app.murinelauncher.ui.StretchEdgeEffect
+import app.pixelhome.ui.StretchEdgeEffect
 
 @Suppress("LeakingThis")
 open class SpringRelativeLayout @JvmOverloads constructor(

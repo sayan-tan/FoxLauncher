@@ -3,8 +3,8 @@ package com.android.launcher3;
 import android.content.ComponentName;
 import android.content.Context;
 
-import app.murinelauncher.settings.SettingsHiddenAppsFragment;
-import app.murinelauncher.settings.hiddenapps.HiddenAppsRepository;
+import app.pixelhome.settings.SettingsHiddenAppsFragment;
+import app.pixelhome.settings.hiddenapps.HiddenAppsRepository;
 
 import com.android.launcher3.dagger.ApplicationContext;
 

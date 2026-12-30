@@ -1,6 +1,6 @@
 # Quickstep Compat Library by Lawnchair team
 
-The `compatLib` library helps integrate Murine launcher with Recents 
+The `compatLib` library helps integrate PixelHome with Recents 
 (also known as QuickSwitch, Quickstep, or sometimes, Lawnstep) 
 while ensuring backward-compatibility with older Android versions.
 
