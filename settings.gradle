@@ -30,31 +30,7 @@ dependencyResolutionManagement {
     }
 }
 
-
-// Previous explicit form, kept in case a module ever needs a project name that differs
-// from its folder (that is what the map used to provide):
-//// All modules; any child folder holding a build script becomes a subproject of it.
-//[
-//        'IconLoader'        : 'iconloaderlib',
-//        'Animation'         : 'animationlib',
-//        'Shared'            : 'shared',
-//        'WMShared'          : 'wm_shared',
-//        'msdl'              : 'msdllib',
-//        'flags'             : 'flagslib',
-//        'HiddenApi'         : 'hidden-api',
-//        'systemUIPluginCore': 'systemUIPluginCore',
-//        'androidx-lib'      : 'androidx-lib',
-//        'compatLib'         : 'compatLib',
-//        'SettingsLib'       : 'SettingsLib'
-//].each { name, dir ->
-//    File root = new File(rootDir, "modules/$dir")
-//    include ":$name"
-//    project(":$name").projectDir = root // set before children resolve against it
-//    root.listFiles()
-//            .findAll { new File(it, 'build.gradle').exists() || new File(it, 'build.gradle.kts').exists() }
-//            .sort { it.name }
-//            .each { include ":$name:${it.name}" }
-//}
+rootProject.name = 'PixelHome'
 
 // Included so the IDE marks modules/ as a module too; it holds no build script itself.
 include ':modules'
