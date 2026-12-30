@@ -58,4 +58,40 @@
         android:maxLines="1"
         android:textColor="?attr/workspaceTextColor"
         android:textSize="15sp" />
+
+    <LinearLayout
+        android:id="@+id/pixelhome_clock_weather"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_gravity="start"
+        android:layout_marginTop="2dp"
+        android:layout_weight="2.5"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/pixelhome_clock_weather_icon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="6dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/pixelhome_clock_weather_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.80"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.01"
+            android:maxLines="1"
+            android:shadowColor="#66000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:textColor="?attr/workspaceTextColor"
+            android:textSize="14sp" />
+    </LinearLayout>
 </app.pixelhome.widget.smartspace.PixelHomeClockView>
