@@ -1,7 +1,9 @@
 package app.pixelhome.graphics
 
 import android.app.AppGlobals
+import android.content.res.Configuration
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.ColorFilter
 import android.graphics.PixelFormat
 import android.graphics.drawable.Drawable
@@ -10,6 +12,7 @@ import android.graphics.drawable.PaintDrawable
 import android.view.View
 import android.view.ViewRootImpl
 import android.view.Window
+import androidx.core.graphics.ColorUtils
 import androidx.core.util.Consumer
 import app.pixelhome.util.function.TriConsumer
 import com.android.internal.graphics.drawable.BackgroundBlurDrawable
@@ -49,6 +52,7 @@ class WorkspaceBlurUtils {
 
         @JvmStatic var blurType: DrawerBlurType = DrawerBlurType.GLASS
         @JvmStatic var blurRadius: Int = 100
+        @JvmStatic var materialYouTint: Boolean = false
 
         /**
          * Returns configured blur type for app drawer.
@@ -59,7 +63,13 @@ class WorkspaceBlurUtils {
 
         /** Tint used by drawer-style sheets; widgets/popups consume this without changing drawer logic. */
         @JvmStatic fun drawerSurfaceColor(view: View): Int {
-            return view.resources.getColor(getDrawerBlur().color, view.context.theme)
+            val base = view.resources.getColor(getDrawerBlur().color, view.context.theme)
+            if (!materialYouTint) return base
+            val isNight = (view.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+            val accentRes = if (isNight) android.R.color.system_accent1_600 else android.R.color.system_accent1_300
+            val accent = view.resources.getColor(accentRes, view.context.theme)
+            return ColorUtils.setAlphaComponent(ColorUtils.blendARGB(base, accent, 0.22f), Color.alpha(base))
         }
 
         /**

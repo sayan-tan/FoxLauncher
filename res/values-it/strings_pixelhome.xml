@@ -99,6 +99,8 @@
 
     <string name="pref_blur_preview_title">Sfocatura modalità anteprima</string>
     <string name="pref_blur_preview_desc">Sfoca lo sfondo durante il trascinamento di icone e widget</string>
+    <string name="pref_material_you_tint_title">Tinta Material You</string>
+    <string name="pref_material_you_tint_summary">Tinge leggermente il cassetto app, il selettore widget e i menu delle icone con i colori dello sfondo</string>
     <string name="pref_app_info_sheet_title">Pannello info app</string>
     <string name="pref_app_info_sheet_summary_on">Apri al tocco</string>
     <string name="pref_app_info_sheet_summary_off">Apri tenendo premuto</string>

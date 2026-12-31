@@ -25,6 +25,7 @@ import app.pixelhome.settings.prefs.LabelColor
 import app.pixelhome.settings.prefs.LabelVisibility
 import app.pixelhome.settings.SettingsClockFragment
 import app.pixelhome.settings.SettingsDrawerFragment
+import app.pixelhome.settings.SettingsRootFragment
 import app.pixelhome.settings.SettingsGeneralFragment
 import app.pixelhome.settings.SettingsGlanceFragment
 import app.pixelhome.settings.SettingsHomeFragment
@@ -500,6 +501,10 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
         val DRAWER_BLUR_RADIUS = backedUpItem(SettingsDrawerFragment.DRAWER_BLUR_RADIUS, 100).listen { value ->
             WorkspaceBlurUtils.blurRadius = value
             WorkspaceBlurUtils.invalidate()
+        }
+        @JvmField
+        val MATERIAL_YOU_TINT = backedUpItem(SettingsRootFragment.MATERIAL_YOU_TINT, false).listen { value ->
+            WorkspaceBlurUtils.materialYouTint = value
         }
 
         @JvmField

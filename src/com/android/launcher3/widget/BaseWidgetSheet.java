@@ -113,11 +113,10 @@ public abstract class BaseWidgetSheet extends AbstractSlideInView<BaseActivity>
      */
     protected void setupSheetBackground() {
         if (mContent == null) return;
-        var drawerBlur = WorkspaceBlurUtils.getDrawerBlur();
         float radius = getResources().getDimension(R.dimen.dialogCornerRadius);
         mSheetBackground = new WorkspaceBlurUtils.PixelHomeLayerDrawable(new PaintDrawable());
         PaintDrawable tint = mSheetBackground.getTopLayer();
-        tint.getPaint().setColor(getResources().getColor(drawerBlur.getColor(), getContext().getTheme()));
+        tint.getPaint().setColor(WorkspaceBlurUtils.drawerSurfaceColor(mContent));
         tint.setCornerRadii(new float[]{radius, radius, radius, radius, 0, 0, 0, 0});
         mContent.setBackground(mSheetBackground);
     }

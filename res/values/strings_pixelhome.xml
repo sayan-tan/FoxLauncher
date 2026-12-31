@@ -99,6 +99,8 @@
 
     <string name="pref_blur_preview_title">Blur preview mode</string>
     <string name="pref_blur_preview_desc">Blur wallpaper while dragging icons and widgets</string>
+    <string name="pref_material_you_tint_title">Material You tint</string>
+    <string name="pref_material_you_tint_summary">Subtly tint the app drawer, widget picker, and icon menus with wallpaper colors</string>
     <string name="pref_app_info_sheet_title">App info sheet</string>
     <string name="pref_app_info_sheet_summary_on">Open on tap</string>
     <string name="pref_app_info_sheet_summary_off">Open on long press</string>

@@ -23,6 +23,7 @@ public final class SettingsRootFragment: AbstractSettingsFragment() {
     companion object {
         @VisibleForTesting
         const val DEVELOPER_OPTIONS_KEY: String = "pref_developer_options"
+        const val MATERIAL_YOU_TINT: String = "pref_material_you_tint"
         private const val DEFAULT_LAUNCHER_BANNER_KEY = "pref_default_launcher_banner"
         private const val ROOT_GENERAL_KEY = "pref_root_general"
         private const val ROOT_ICONS_KEY = "pref_root_icons"
