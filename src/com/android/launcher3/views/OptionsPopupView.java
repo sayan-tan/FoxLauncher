@@ -25,6 +25,8 @@ import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCH
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
@@ -40,6 +42,9 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+
+import app.pixelhome.graphics.WorkspaceBlurUtils;
+import app.pixelhome.settings.prefs.LabelColors;
 
 import com.android.launcher3.AbstractFloatingView;
 import com.android.launcher3.Launcher;
@@ -146,7 +151,10 @@ public class OptionsPopupView<T extends Context & ActivityContext> extends Arrow
 
     @Override
     public void assignMarginsAndBackgrounds(ViewGroup viewGroup) {
-        assignMarginsAndBackgrounds(viewGroup, mColors[0]);
+        if (viewGroup == this) {
+            WorkspaceBlurUtils.applyDrawerStyleSurface(this, mOutlineRadius);
+        }
+        assignMarginsAndBackgrounds(viewGroup, Color.TRANSPARENT);
         // last shortcut doesn't need bottom margin
         final int count = viewGroup.getChildCount() - 1;
         for (int i = 0; i < count; i++) {
@@ -179,15 +187,18 @@ public class OptionsPopupView<T extends Context & ActivityContext> extends Arrow
         popup.mTargetRect = targetRect;
         popup.setShouldAddArrow(shouldAddArrow);
 
+        int labelColor = LabelColors.color(popup.getContext());
+        ColorStateList iconTint = ColorStateList.valueOf(labelColor);
         for (OptionItem item : items) {
             DeepShortcutView view = popup.inflateAndAdd(R.layout.system_shortcut, popup);
             if (width > 0) {
                 view.getLayoutParams().width = width;
             }
             if (item.icon != null) {
-                if (item.useRawIcon) view.getIconView().setBackgroundTintList(null);
+                view.getIconView().setBackgroundTintList(item.useRawIcon ? null : iconTint);
                 view.getIconView().setBackgroundDrawable(item.icon);
             }
+            view.getBubbleText().setTextColor(labelColor);
             view.getBubbleText().setText(item.label);
             view.setOnClickListener(popup);
             view.setOnLongClickListener(popup);

@@ -46,7 +46,7 @@ class PixelHomeClockView @JvmOverloads constructor(
     private var sidePadding = 0
     private val prefListener = LauncherPrefChangeListener { _ -> applyPrefs() }
 
-    // At a Glance's top card, in the top padding
+    // At a Glance's top card, under the clock
     private var glance: TextView? = null
     private var cards = emptyList<GlanceCard>()
     private val cardsListener: (List<GlanceCard>) -> Unit = { cards = it; showGlance() }
@@ -75,7 +75,7 @@ class PixelHomeClockView @JvmOverloads constructor(
         super.onAttachedToWindow()
         if (!attached) {
             attached = true
-            LauncherPrefs.get(context).addListener(prefListener, LauncherPrefs.CLOCK_ALIGNMENT, LauncherPrefs.CLOCK_OPEN_APP, LauncherPrefs.CLOCK_GLANCE)
+            LauncherPrefs.get(context).addListener(prefListener, LauncherPrefs.CLOCK_ALIGNMENT, LauncherPrefs.CLOCK_OPEN_APP, LauncherPrefs.CLOCK_GLANCE, LauncherPrefs.CLOCK_COLOR, LauncherPrefs.CLOCK_COLOR_CUSTOM)
             applyPrefs()
         }
     }
@@ -84,7 +84,7 @@ class PixelHomeClockView @JvmOverloads constructor(
         super.onDetachedFromWindow()
         if (attached) {
             attached = false
-            LauncherPrefs.get(context).removeListener(prefListener, LauncherPrefs.CLOCK_ALIGNMENT, LauncherPrefs.CLOCK_OPEN_APP, LauncherPrefs.CLOCK_GLANCE)
+            LauncherPrefs.get(context).removeListener(prefListener, LauncherPrefs.CLOCK_ALIGNMENT, LauncherPrefs.CLOCK_OPEN_APP, LauncherPrefs.CLOCK_GLANCE, LauncherPrefs.CLOCK_COLOR, LauncherPrefs.CLOCK_COLOR_CUSTOM)
             setListening(false)
         }
     }
@@ -200,6 +200,7 @@ class PixelHomeClockView @JvmOverloads constructor(
         setPaddingRelative(sidePadding, 0, if (alignment == 0) 0 else sidePadding, 0)
 
         setListening(LauncherPrefs.CLOCK_GLANCE.get(context) && attached)
+        setTextColor(app.pixelhome.settings.prefs.LabelColors.clockColor(context))
         showGlance()
 
         // Only on the time, so taps meant for the glance or the date don't open it

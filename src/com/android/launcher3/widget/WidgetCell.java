@@ -148,6 +148,9 @@ public class WidgetCell extends LinearLayout {
         mWidgetName = findViewById(R.id.widget_name);
         mWidgetDims = findViewById(R.id.widget_dims);
         mWidgetDescription = findViewById(R.id.widget_description);
+        app.pixelhome.settings.prefs.LabelColors.apply(mWidgetName);
+        app.pixelhome.settings.prefs.LabelColors.apply(mWidgetDims);
+        app.pixelhome.settings.prefs.LabelColors.apply(mWidgetDescription);
         mWidgetTextContainer = findViewById(R.id.widget_text_container);
         mWidgetAddButton = findViewById(R.id.widget_add_button);
 

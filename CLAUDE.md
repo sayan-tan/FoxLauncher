@@ -9,6 +9,9 @@
 **Build System**: Gradle (application plugin from version catalog)
 **Package**: `com.android.launcher3`
 
+### Target devices (FoxLauncher)
+**Pixel 9a and Pixel 10 Pro only, latest public Pixel software.** Do not design, test, or special-case other phones, OEMs, older Pixels, or blur-disabled ROMs. Window blur, high blur radii, and stock Pixel APIs are assumed to work.
+
 ### Purpose
 Launcher3 is the default home screen and app launcher for AOSP-based Android devices. It provides:
 - Home screen with app icons, widgets, and folders
@@ -453,9 +456,11 @@ Located in `src_plugins/`:
 
 ### When Making Changes
 
-1. **Understand the Build Variant**: Know which variant you're modifying (aosp vs l3go, with/without Quickstep)
+1. **Target Pixel 9a and Pixel 10 Pro (latest stock software) only.** Skip OEM/ROM workarounds, older-device fallbacks, and “might not blur on this phone” branches.
 
-2. **Respect the Architecture**:
+2. **Understand the Build Variant**: Know which variant you're modifying (aosp vs l3go, with/without Quickstep)
+
+3. **Respect the Architecture**:
    - Don't mix UI logic with model code
    - Use controllers for complex UI behavior
    - Follow MVC patterns

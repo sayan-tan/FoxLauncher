@@ -40,6 +40,12 @@
             android:title="@string/pref_category_icons_title"
             android:summary="@string/pref_category_icons_desc"
             android:fragment="app.pixelhome.settings.SettingsIconsFragment"/>
+        <SwitchPreferenceCompat
+            android:key="pref_material_you_tint"
+            android:title="@string/pref_material_you_tint_title"
+            android:summary="@string/pref_material_you_tint_summary"
+            android:persistent="true"
+            android:defaultValue="true" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_root_section_workspace">

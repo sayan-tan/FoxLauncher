@@ -34,6 +34,16 @@
             app:cardText="@string/pref_blur_unsupported_warning"
             app:cardBackgroundColor="@color/settingslib_colorBackgroundLevel_medium"
             app:cardContentColor="@color/settingslib_materialColorOnSurface" />
+
+        <app.pixelhome.widget.CustomSeekBarPreference
+            android:key="pref_drawer_blur_radius"
+            android:title="@string/pref_drawer_blur_radius_title"
+            android:defaultValue="100"
+            android:min="20"
+            android:max="200"
+            app:units="px"
+            app:tickInterval="20"
+            app:showTicks="true" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_subcategory_layout">

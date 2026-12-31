@@ -50,13 +50,13 @@
         <item name="privateSpaceSettingsColor">@color/materialColorSurfaceBright</item>
         <item name="privateSpaceDividerColor">@color/materialColorOutlineVariant</item>
         <item name="bottomSheetDragHandleColor">@color/materialColorOutlineVariant</item>
-        <item name="popupColorPrimary">@color/popup_color_primary_light</item>
+        <item name="popupColorPrimary">@android:color/transparent</item>
         <item name="popupColorSecondary">@color/popup_color_secondary_light</item>
         <item name="popupColorTertiary">@color/popup_color_tertiary_light</item>
         <item name="popupTextColor">@color/system_on_surface_light</item>
-        <item name="popupShadeFirst">@color/popup_shade_first_light</item>
-        <item name="popupShadeSecond">@color/popup_shade_second_light</item>
-        <item name="popupShadeThird">@color/popup_shade_third_light</item>
+        <item name="popupShadeFirst">@color/drawer_sheet_color_none</item>
+        <item name="popupShadeSecond">@color/sheet_nested_surface_overlay</item>
+        <item name="popupShadeThird">@color/sheet_nested_surface_overlay</item>
         <item name="popupNotificationDotColor">@color/popup_notification_dot_light</item>
         <item name="notificationDotColor">@color/notification_dot_color_light</item>
         <item name="isMainColorDark">false</item>
@@ -128,14 +128,14 @@
         <item name="allAppsScrimColor">@color/materialColorSurfaceDim</item>
         <item name="allappsHeaderProtectionColor">@color/materialColorSurfaceContainerLow</item>
         <item name="allAppsNavBarScrimColor">#80000000</item>
-        <item name="popupColorPrimary">@color/popup_color_primary_dark</item>
+        <item name="popupColorPrimary">@android:color/transparent</item>
         <item name="popupColorSecondary">@color/popup_color_secondary_dark</item>
         <item name="popupColorTertiary">@color/popup_color_tertiary_dark</item>
         <item name="popupTextColor">@color/system_on_surface_dark</item>
         <item name="popupNotificationDotColor">@color/popup_notification_dot_dark</item>
-        <item name="popupShadeFirst">@color/popup_shade_first_dark</item>
-        <item name="popupShadeSecond">@color/popup_shade_second_dark</item>
-        <item name="popupShadeThird">@color/popup_shade_third_dark</item>
+        <item name="popupShadeFirst">@color/drawer_sheet_color_none</item>
+        <item name="popupShadeSecond">@color/sheet_nested_surface_overlay</item>
+        <item name="popupShadeThird">@color/sheet_nested_surface_overlay</item>
         <item name="notificationDotColor">@color/notification_dot_color_dark</item>
         <item name="widgetsTheme">@style/WidgetContainerTheme.Dark</item>
         <item name="pageIndicatorDotColor">@color/page_indicator_dot_color_dark</item>
@@ -297,14 +297,12 @@
 
     <!-- Theme for the widget container. -->
     <style name="WidgetContainerTheme" parent="@android:style/Theme.DeviceDefault.Settings">
-        <item name="android:colorBackground">@color/widget_picker_primary_surface_color_light</item>
+        <item name="android:colorBackground">@android:color/transparent</item>
         <item name="android:colorPrimaryDark">#E8EAED</item>
         <item name="android:textColorSecondary">?android:attr/textColorPrimary</item>
         <item name="android:colorEdgeEffect">?android:attr/textColorSecondary</item>
-        <item name="widgetPickerPrimarySurfaceColor">
-            @color/widget_picker_primary_surface_color_light</item>
-        <item name="widgetPickerSecondarySurfaceColor">
-            @color/widget_picker_secondary_surface_color_light</item>
+        <item name="widgetPickerPrimarySurfaceColor">@android:color/transparent</item>
+        <item name="widgetPickerSecondarySurfaceColor">@color/sheet_nested_surface_overlay</item>
         <item name="widgetPickerTitleColor">@color/widget_picker_title_color_light</item>
         <item name="widgetPickerDescriptionColor">@color/widget_picker_description_color_light</item>
         <item name="widgetPickerWidgetOptionsMenuColor">@color/widget_picker_menu_options_color_light</item>
@@ -312,8 +310,7 @@
             @color/widget_picker_header_app_title_color_light</item>
         <item name="widgetPickerHeaderAppSubtitleColor">
             @color/widget_picker_header_app_subtitle_color_light</item>
-        <item name="widgetPickerHeaderBackgroundColor">
-            @color/widget_picker_header_background_color_light</item>
+        <item name="widgetPickerHeaderBackgroundColor">@color/sheet_nested_surface_overlay</item>
         <item name="widgetPickerSuggestionsIconBackgroundColor">
             @color/widget_picker_suggestions_icon_background_color_light</item>
         <item name="widgetPickerSuggestionsIconColor">
@@ -345,13 +342,11 @@
             @color/widget_cell_subtitle_color_light</item>
     </style>
     <style name="WidgetContainerTheme.Dark" parent="AppTheme.Dark">
-        <item name="android:colorBackground">@color/widget_picker_primary_surface_color_dark</item>
+        <item name="android:colorBackground">@android:color/transparent</item>
         <item name="android:colorEdgeEffect">?android:attr/textColorSecondary</item>
         <item name="android:colorPrimaryDark">#616161</item> <!-- Gray 700 -->
-        <item name="widgetPickerPrimarySurfaceColor">
-            @color/widget_picker_primary_surface_color_dark</item>
-        <item name="widgetPickerSecondarySurfaceColor">
-            @color/widget_picker_secondary_surface_color_dark</item>
+        <item name="widgetPickerPrimarySurfaceColor">@android:color/transparent</item>
+        <item name="widgetPickerSecondarySurfaceColor">@color/sheet_nested_surface_overlay</item>
         <item name="widgetPickerTitleColor">
             @color/widget_picker_title_color_dark</item>
         <item name="widgetPickerDescriptionColor">@color/widget_picker_description_color_dark</item>
@@ -360,8 +355,7 @@
             @color/widget_picker_header_app_title_color_dark</item>
         <item name="widgetPickerHeaderAppSubtitleColor">
             @color/widget_picker_header_app_subtitle_color_dark</item>
-        <item name="widgetPickerHeaderBackgroundColor">
-            @color/widget_picker_header_background_color_dark</item>
+        <item name="widgetPickerHeaderBackgroundColor">@color/sheet_nested_surface_overlay</item>
         <item name="widgetPickerSuggestionsIconBackgroundColor">
             @color/widget_picker_suggestions_icon_background_color_dark</item>
         <item name="widgetPickerSuggestionsIconColor">

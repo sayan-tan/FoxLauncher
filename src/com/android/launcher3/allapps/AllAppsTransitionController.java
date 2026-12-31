@@ -281,7 +281,7 @@ public class AllAppsTransitionController
     public static final Interpolator BLUR_ICON_INTERPOLATOR = new AccelerateInterpolator(0.66f);
 
     @RequiresApi(Build.VERSION_CODES.S)
-    protected void tryBlurWindow(float progress) {
+    public void tryBlurWindow(float progress) {
         if (Flags.allAppsBlur()) try {
             float blurProgress = BLUR_INTERPOLATOR.getInterpolation(1f - progress);
             float blurIconProgress = BLUR_ICON_INTERPOLATOR.getInterpolation(blurProgress);

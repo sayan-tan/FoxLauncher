@@ -55,6 +55,11 @@
     <string name="pref_label_custom">Personalizzato</string>
 
     <string name="pref_label_visibility_title">Visibilità etichette</string>
+    <string name="pref_label_color_title">Colore etichette</string>
+    <string name="label_color_white">Bianco</string>
+    <string name="label_color_black">Nero</string>
+    <string name="label_color_custom">Personalizzato</string>
+    <string name="pref_label_color_picker_title">Colore etichette personalizzato</string>
     <string name="label_visibility_never">Mai</string>
     <string name="label_visibility_drawer_only">Solo cassetto</string>
     <string name="label_visibility_home_only">Solo home</string>
@@ -78,6 +83,7 @@
     <string name="icon_shape_riceballs">RiceBalls</string>
 
     <string name="pref_drawer_type_title">Tipo cassetto</string>
+    <string name="pref_drawer_blur_radius_title">Intensità sfocatura</string>
     <string name="drawer_type_frosted">Smerigliato</string>
     <string name="drawer_type_mica">MICA</string>
     <string name="drawer_type_translucent">Traslucido</string>
@@ -93,6 +99,8 @@
 
     <string name="pref_blur_preview_title">Sfocatura modalità anteprima</string>
     <string name="pref_blur_preview_desc">Sfoca lo sfondo durante il trascinamento di icone e widget</string>
+    <string name="pref_material_you_tint_title">Tinta Material You</string>
+    <string name="pref_material_you_tint_summary">Tinge leggermente il cassetto app, il selettore widget e i menu delle icone con i colori dello sfondo</string>
     <string name="pref_app_info_sheet_title">Pannello info app</string>
     <string name="pref_app_info_sheet_summary_on">Apri al tocco</string>
     <string name="pref_app_info_sheet_summary_off">Apri tenendo premuto</string>
@@ -140,6 +148,7 @@
     <string name="pref_smartspace_summary_glance">Mostra la data, il meteo e altro</string>
     <string name="pref_smartspace_summary_disabled">Nessun widget nella prima schermata</string>
     <string name="pref_clock_open_app_title">Tocca per aprire l\'orologio</string>
+    <string name="pref_clock_color_title">Colore testo</string>
 
     <!-- At a Glance widget -->
     <string name="glance_widget_label">Colpo d\'occhio</string>

@@ -43,6 +43,8 @@ import android.view.animation.Interpolator;
 import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
 
+import app.pixelhome.graphics.WorkspaceBlurUtils;
+
 import com.android.launcher3.AbstractFloatingView;
 import com.android.launcher3.InsettableFrameLayout;
 import com.android.launcher3.R;
@@ -138,7 +140,7 @@ public abstract class ArrowPopup<T extends Context & ActivityContext>
 
         // Initialize arrow view
         final Resources resources = getResources();
-        mArrowColor = getContext().getColor(R.color.materialColorSurfaceContainer);
+        mArrowColor = WorkspaceBlurUtils.drawerSurfaceColor(this);
         mChildContainerMargin = resources.getDimensionPixelSize(R.dimen.popup_margin);
         mArrowWidth = resources.getDimensionPixelSize(R.dimen.popup_arrow_width);
         mArrowHeight = resources.getDimensionPixelSize(R.dimen.popup_arrow_height);
@@ -151,27 +153,18 @@ public abstract class ArrowPopup<T extends Context & ActivityContext>
 
         int smallerRadius = resources.getDimensionPixelSize(R.dimen.popup_smaller_radius);
         mRoundedTop = new GradientDrawable();
-        int popupPrimaryColor = Themes.getAttrColor(context, R.attr.popupColorPrimary);
-        mRoundedTop.setColor(popupPrimaryColor);
+        mRoundedTop.setColor(Color.TRANSPARENT);
         mRoundedTop.setCornerRadii(new float[]{mOutlineRadius, mOutlineRadius, mOutlineRadius,
                 mOutlineRadius, smallerRadius, smallerRadius, smallerRadius, smallerRadius});
 
         mRoundedBottom = new GradientDrawable();
-        mRoundedBottom.setColor(popupPrimaryColor);
+        mRoundedBottom.setColor(Color.TRANSPARENT);
         mRoundedBottom.setCornerRadii(new float[]{smallerRadius, smallerRadius, smallerRadius,
                 smallerRadius, mOutlineRadius, mOutlineRadius, mOutlineRadius, mOutlineRadius});
 
         mIterateChildrenTag = getContext().getString(R.string.popup_container_iterate_children);
 
-        if (mActivityContext.canUseMultipleShadesForPopup()) {
-            mColors = new int[]{
-                    getContext().getColor(R.color.popup_shade_first),
-                    getContext().getColor(R.color.popup_shade_second),
-                    getContext().getColor(R.color.popup_shade_third)
-            };
-        } else {
-            mColors = new int[]{getContext().getColor(R.color.materialColorSurfaceContainer)};
-        }
+        mColors = new int[]{Color.TRANSPARENT};
     }
 
     public ArrowPopup(Context context, AttributeSet attrs) {
@@ -251,8 +244,8 @@ public abstract class ArrowPopup<T extends Context & ActivityContext>
                 mlp.bottomMargin = 0;
 
                 if (colors != null && isShortcutContainer(view)) {
-                    setChildColor(view, colors[0], colorAnimator);
-                    mArrowColor = colors[0];
+                    WorkspaceBlurUtils.applyDrawerStyleSurface(view, mOutlineRadius);
+                    mArrowColor = WorkspaceBlurUtils.drawerSurfaceColor(this);
                 }
 
                 if (view instanceof ViewGroup && isShortcutContainer(view)) {

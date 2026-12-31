@@ -9,15 +9,6 @@
     android:orientation="vertical"
     android:paddingStart="@fraction/_010sdp">
 
-    <!-- scalable view that acts as top padding, showing At a Glance's top card when enabled -->
-    <include
-        android:id="@+id/pixelhome_clock_glance"
-        layout="@layout/pixelhome_glance_chip"
-        android:layout_width="wrap_content"
-        android:layout_height="0dp"
-        android:layout_gravity="start"
-        android:layout_weight="2" />
-
     <TextClock
         android:id="@+id/pixelhome_clock"
         android:layout_width="match_parent"
@@ -40,7 +31,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_gravity="start"
-        android:layout_marginTop="@fraction/_001sdp"
+        android:layout_marginTop="6dp"
         android:layout_weight="3"
         android:alpha="0.80"
         android:autoSizeTextType="uniform"
@@ -59,12 +50,22 @@
         android:textColor="?attr/workspaceTextColor"
         android:textSize="15sp" />
 
+    <!-- At a Glance's top card, under the clock -->
+    <include
+        android:id="@+id/pixelhome_clock_glance"
+        layout="@layout/pixelhome_glance_chip"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_gravity="start"
+        android:layout_marginTop="6dp"
+        android:layout_weight="2" />
+
     <LinearLayout
         android:id="@+id/pixelhome_clock_weather"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
         android:layout_gravity="start"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="6dp"
         android:layout_weight="2.5"
         android:gravity="center_vertical"
         android:orientation="horizontal"

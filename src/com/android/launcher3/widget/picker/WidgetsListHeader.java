@@ -94,6 +94,7 @@ public final class WidgetsListHeader extends LinearLayout implements ItemInfoUpd
         mAppIcon = findViewById(R.id.app_icon);
         mTitle = findViewById(R.id.app_title);
         mSubtitle = findViewById(R.id.app_subtitle);
+        applyLabelColors();
         // Lists that cannot collapse, don't need EXPAND or COLLAPSE accessibility actions.
         if (mIsCollapsable) {
             setAccessibilityDelegate(new AccessibilityDelegate() {
@@ -139,6 +140,12 @@ public final class WidgetsListHeader extends LinearLayout implements ItemInfoUpd
                 : R.style.WidgetListHeader_Title);
         mSubtitle.setTextAppearance(isExpanded ? R.style.WidgetListHeader_SubTitle_Selected
                 : R.style.WidgetListHeader_SubTitle);
+        applyLabelColors();
+    }
+
+    private void applyLabelColors() {
+        app.pixelhome.settings.prefs.LabelColors.apply(mTitle);
+        app.pixelhome.settings.prefs.LabelColors.apply(mSubtitle);
     }
 
     /** @return true if this header is expanded. */

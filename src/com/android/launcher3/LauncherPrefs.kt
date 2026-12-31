@@ -21,9 +21,11 @@ import android.content.SharedPreferences
 import androidx.annotation.VisibleForTesting
 import app.pixelhome.graphics.WorkspaceBlurUtils
 import app.pixelhome.settings.prefs.AdaptiveIcons
+import app.pixelhome.settings.prefs.LabelColor
 import app.pixelhome.settings.prefs.LabelVisibility
 import app.pixelhome.settings.SettingsClockFragment
 import app.pixelhome.settings.SettingsDrawerFragment
+import app.pixelhome.settings.SettingsRootFragment
 import app.pixelhome.settings.SettingsGeneralFragment
 import app.pixelhome.settings.SettingsGlanceFragment
 import app.pixelhome.settings.SettingsHomeFragment
@@ -328,6 +330,10 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
         @JvmField
         val LABEL_VISIBILITY = backedUpItem(SettingsIconsFragment.LABEL_VISIBILITY_KEY, LabelVisibility.AUTO)
         @JvmField
+        val LABEL_COLOR = backedUpItem(SettingsIconsFragment.LABEL_COLOR_KEY, LabelColor.WHITE)
+        @JvmField
+        val LABEL_COLOR_CUSTOM = backedUpItem(SettingsIconsFragment.LABEL_COLOR_CUSTOM_KEY, android.graphics.Color.WHITE)
+        @JvmField
         val ADAPTIVE_ICONS = backedUpItem(SettingsIconsFragment.ADAPTIVE_ICONS_KEY, AdaptiveIcons.ALWAYS)
 
         @JvmField
@@ -476,6 +482,10 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
         @JvmField
         val CLOCK_GLANCE = backedUpItem(SettingsClockFragment.GLANCE, true)
         @JvmField
+        val CLOCK_COLOR = backedUpItem(SettingsClockFragment.COLOR, LabelColor.WHITE)
+        @JvmField
+        val CLOCK_COLOR_CUSTOM = backedUpItem(SettingsClockFragment.COLOR_CUSTOM, android.graphics.Color.WHITE)
+        @JvmField
         val FIXED_LANDSCAPE_MODE = backedUpItem(SettingsHomeFragment.FIXED_LANDSCAPE_MODE, false)
         @JvmField
         val THEME_DAY_NIGHT = backedUpItem(SettingsGeneralFragment.LAUNCHER_THEME_DAY_NIGHT, if (ThemeOverride.supportsSystemTheme) ThemeOverride.THEME_SYSTEM else ThemeOverride.THEME_DARK)
@@ -486,6 +496,15 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
         @JvmField
         val DRAWER_TYPE = backedUpItem(SettingsDrawerFragment.DRAWER_TYPE, if (WorkspaceBlurUtils.isBlurSupported) WorkspaceBlurUtils.Companion.DRAWER_TYPES.GLASS else WorkspaceBlurUtils.Companion.DRAWER_TYPES.NONE).listen { value ->
             WorkspaceBlurUtils.blurType = value.type
+        }
+        @JvmField
+        val DRAWER_BLUR_RADIUS = backedUpItem(SettingsDrawerFragment.DRAWER_BLUR_RADIUS, 100).listen { value ->
+            WorkspaceBlurUtils.blurRadius = value
+            WorkspaceBlurUtils.invalidate()
+        }
+        @JvmField
+        val MATERIAL_YOU_TINT = backedUpItem(SettingsRootFragment.MATERIAL_YOU_TINT, true).listen { value ->
+            WorkspaceBlurUtils.materialYouTint = value
         }
 
         @JvmField

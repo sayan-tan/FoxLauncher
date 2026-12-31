@@ -18,10 +18,13 @@
 */
 -->
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
-    <color name="drawer_sheet_color_glass">#4DEBDDDA</color>
+    <color name="drawer_sheet_color_glass">#B8F6F6F6</color>
     <color name="drawer_sheet_color_mica">#88F3F3F3</color>
     <color name="drawer_sheet_color_none">#ACE3E3E3</color>
 
     <color name="drawer_scrim_color_glass">#4B4E4E4E</color>
     <color name="drawer_scrim_color_none">#4B8E8E8E</color>
+
+    <!-- Nested cards on a drawer-style sheet: keep shape without blocking blur. -->
+    <color name="sheet_nested_surface_overlay">#26FFFFFF</color>
 </resources>

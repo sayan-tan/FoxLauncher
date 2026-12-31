@@ -189,6 +189,7 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
     private int mTabsProtectionAlpha;
     @Nullable private AllAppsTransitionController mAllAppsTransitionController;
     private WorkspaceBlurUtils.DrawerBlurType mCurrentDrawerBlurType;
+    private boolean mCurrentMaterialYouTint;
 
     public ActivityAllAppsContainerView(Context context) {
         this(context, null);
@@ -330,6 +331,7 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
                 0 // Bottom left
         };
         mCurrentDrawerBlurType = WorkspaceBlurUtils.getDrawerBlur();
+        mCurrentMaterialYouTint = WorkspaceBlurUtils.getMaterialYouTint();
         updateDrawerSheetColors();
         /*if (Flags.allAppsBlur()) {
             int fg;
@@ -892,15 +894,17 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
     }
 
     private void updateDrawerSheetColors() {
-        int drawerSheetColor = getResources().getColor(mCurrentDrawerBlurType.getColor());
+        int drawerSheetColor = WorkspaceBlurUtils.drawerSurfaceColor(this);
         mBottomSheetBackgroundColorOverBlur = drawerSheetColor;
         mBottomSheetBackgroundColorBlurFallback = drawerSheetColor;
     }
 
     private void refreshDrawerBlurTypeIfNeeded() {
         var currentType = WorkspaceBlurUtils.getDrawerBlur();
-        if (currentType != mCurrentDrawerBlurType) {
+        boolean currentTint = WorkspaceBlurUtils.getMaterialYouTint();
+        if (currentType != mCurrentDrawerBlurType || currentTint != mCurrentMaterialYouTint) {
             mCurrentDrawerBlurType = currentType;
+            mCurrentMaterialYouTint = currentTint;
             updateDrawerSheetColors();
         }
     }

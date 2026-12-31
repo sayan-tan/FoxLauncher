@@ -199,8 +199,7 @@ public class WidgetsFullSheet extends BaseWidgetSheet
         super.onFinishInflate();
 
         mContent = findViewById(R.id.container);
-        setContentBackgroundWithParent(getContext().getDrawable(R.drawable.bg_widgets_full_sheet),
-                mContent);
+        setupSheetBackground();
         mContent.setOutlineProvider(mViewOutlineProvider);
         mContent.setClipToOutline(true);
         setupSheet();
