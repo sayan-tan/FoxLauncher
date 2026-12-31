@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<app.pixelhome.widget.quote.PixelHomeQuoteView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pixelhome_quote_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:contentDescription="@string/quote_widget_content_description"
+    android:focusable="true"
+    android:gravity="center_vertical|start"
+    android:orientation="vertical"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/pixelhome_quote_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:lineSpacingMultiplier="1.15"
+        android:maxLines="4"
+        android:shadowColor="#66000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="3"
+        android:textColor="?attr/workspaceTextColor"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/pixelhome_quote_author"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:alpha="0.80"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.03"
+        android:maxLines="1"
+        android:shadowColor="#66000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="3"
+        android:textColor="?attr/workspaceTextColor"
+        android:textSize="13sp" />
+</app.pixelhome.widget.quote.PixelHomeQuoteView>

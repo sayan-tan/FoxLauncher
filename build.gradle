@@ -64,6 +64,14 @@ android {
         buildConfigField "boolean", "NOTIFICATION_DOTS_ENABLED", "true"
         buildConfigField "boolean", "ANIMATE_ALL_APPS_SEARCH", "false"
 
+        def localProps = new Properties()
+        def localPropsFile = rootProject.file("local.properties")
+        if (localPropsFile.exists()) {
+            localPropsFile.withInputStream { localProps.load(it) }
+        }
+        def apiNinjasKey = (localProps.getProperty("apiNinjasKey") ?: "").replace("\"", "\\\"")
+        buildConfigField "String", "API_NINJAS_KEY", "\"${apiNinjasKey}\""
+
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

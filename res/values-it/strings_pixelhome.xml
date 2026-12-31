@@ -215,6 +215,54 @@
     <string name="pref_clear_custom_icons_confirm_message">Verranno ripristinate le impostazioni globali per tutte le icone personalizzate.</string>
     <string name="pref_clear_custom_icons_toast">Icone personalizzate cancellate</string>
 
+    <!-- Quote widget -->
+    <string name="quote_widget_label">Citazione</string>
+    <string name="quote_widget_preview_text">La semplicità è l\'ultima sofisticazione.</string>
+    <string name="quote_widget_preview_author">Leonardo da Vinci</string>
+    <string name="quote_widget_missing_key">Tocca per inserire la chiave API Ninjas</string>
+    <string name="quote_widget_content_description">Widget citazione, tocca per aggiornare</string>
+    <string name="pref_quote_section_api">API Ninjas</string>
+    <string name="pref_quote_api_key_title">Chiave API</string>
+    <string name="pref_quote_api_key_hint">Registrati gratis su api-ninjas.com, apri il tuo Profilo e copia la chiave API.</string>
+    <string name="pref_quote_api_key_set">Chiave personalizzata configurata</string>
+    <string name="pref_quote_api_key_build_default">In uso chiave predefinita della build</string>
+    <string name="pref_quote_api_key_not_set">Non impostata — tocca per inserire</string>
+    <string name="pref_quote_get_key_title">Ottieni una chiave API gratuita</string>
+    <string name="pref_quote_get_key_summary">Apre api-ninjas.com/profile nel browser</string>
+    <string name="pref_quote_section_options">Opzioni citazione</string>
+    <string name="pref_quote_mode_title">Modalità</string>
+    <string-array name="pref_quote_mode_entries">
+        <item>Citazione del giorno</item>
+        <item>Citazione casuale</item>
+    </string-array>
+    <string name="pref_quote_categories_title">Categorie</string>
+    <string name="pref_quote_categories_all">Tutte le categorie</string>
+    <string-array name="pref_quote_category_entries">
+        <item>Saggezza</item>
+        <item>Filosofia</item>
+        <item>Vita</item>
+        <item>Verità</item>
+        <item>Ispirazione</item>
+        <item>Relazioni</item>
+        <item>Amore</item>
+        <item>Fede</item>
+        <item>Umorismo</item>
+        <item>Successo</item>
+        <item>Coraggio</item>
+        <item>Felicità</item>
+        <item>Arte</item>
+        <item>Scrittura</item>
+        <item>Paura</item>
+        <item>Natura</item>
+        <item>Tempo</item>
+        <item>Libertà</item>
+        <item>Morte</item>
+        <item>Leadership</item>
+    </string-array>
+    <string name="pref_quote_author_title">Filtro autore</string>
+    <string name="pref_quote_author_hint">Corrispondenza parziale facoltativa (es. Einstein). Lascia vuoto per qualsiasi autore.</string>
+    <string name="pref_quote_author_any">Qualsiasi autore</string>
+
     <!-- Misc -->
     <string name="pref_default_launcher_title">Launcher predefinito</string>
     <string name="pref_restart_title">Riavvia</string>

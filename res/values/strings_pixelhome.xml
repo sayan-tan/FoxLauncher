@@ -226,6 +226,80 @@
     <string name="pref_clear_custom_icons_confirm_message">This will reset all per-app icon pack overrides to the global setting.</string>
     <string name="pref_clear_custom_icons_toast">Custom icons cleared</string>
 
+    <!-- Quote widget -->
+    <string name="quote_widget_label">Quote</string>
+    <string name="quote_widget_preview_text">Simplicity is the ultimate sophistication.</string>
+    <string name="quote_widget_preview_author">Leonardo da Vinci</string>
+    <string name="quote_widget_missing_key">Tap to add your API Ninjas key</string>
+    <string name="quote_widget_content_description">Quote widget, tap to refresh</string>
+    <string name="pref_quote_section_api">API Ninjas</string>
+    <string name="pref_quote_api_key_title">API key</string>
+    <string name="pref_quote_api_key_hint">Sign up for free at api-ninjas.com, open your Profile, and copy your API key.</string>
+    <string name="pref_quote_api_key_set">Custom key configured</string>
+    <string name="pref_quote_api_key_build_default">Using build default key</string>
+    <string name="pref_quote_api_key_not_set">Not set — tap to enter</string>
+    <string name="pref_quote_get_key_title">Get a free API key</string>
+    <string name="pref_quote_get_key_summary">Opens api-ninjas.com/profile in your browser</string>
+    <string name="pref_quote_section_options">Quote options</string>
+    <string name="pref_quote_mode_title">Mode</string>
+    <string-array name="pref_quote_mode_entries">
+        <item>Quote of the day</item>
+        <item>Random quote</item>
+    </string-array>
+    <string-array name="pref_quote_mode_values" translatable="false">
+        <item>daily</item>
+        <item>random</item>
+    </string-array>
+    <string name="pref_quote_categories_title">Categories</string>
+    <string name="pref_quote_categories_all">All categories</string>
+    <string-array name="pref_quote_category_entries">
+        <item>Wisdom</item>
+        <item>Philosophy</item>
+        <item>Life</item>
+        <item>Truth</item>
+        <item>Inspirational</item>
+        <item>Relationships</item>
+        <item>Love</item>
+        <item>Faith</item>
+        <item>Humor</item>
+        <item>Success</item>
+        <item>Courage</item>
+        <item>Happiness</item>
+        <item>Art</item>
+        <item>Writing</item>
+        <item>Fear</item>
+        <item>Nature</item>
+        <item>Time</item>
+        <item>Freedom</item>
+        <item>Death</item>
+        <item>Leadership</item>
+    </string-array>
+    <string-array name="pref_quote_category_values" translatable="false">
+        <item>wisdom</item>
+        <item>philosophy</item>
+        <item>life</item>
+        <item>truth</item>
+        <item>inspirational</item>
+        <item>relationships</item>
+        <item>love</item>
+        <item>faith</item>
+        <item>humor</item>
+        <item>success</item>
+        <item>courage</item>
+        <item>happiness</item>
+        <item>art</item>
+        <item>writing</item>
+        <item>fear</item>
+        <item>nature</item>
+        <item>time</item>
+        <item>freedom</item>
+        <item>death</item>
+        <item>leadership</item>
+    </string-array>
+    <string name="pref_quote_author_title">Author filter</string>
+    <string name="pref_quote_author_hint">Optional partial name match (e.g. Einstein). Leave blank for any author.</string>
+    <string name="pref_quote_author_any">Any author</string>
+
     <!-- Misc -->
     <string name="pref_default_launcher_title">Default launcher</string>
     <string name="pref_restart_title">Restart</string>
