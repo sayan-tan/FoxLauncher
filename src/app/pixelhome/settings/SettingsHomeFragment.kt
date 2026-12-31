@@ -143,7 +143,9 @@ public final class SettingsHomeFragment: AbstractSettingsFragment() {
                     setTextProvider { c, mode -> mode.getDisplayName(c) }
                     setIconProvider { c, mode -> AppCompatResources.getDrawable(c, mode.iconRes) }
                     setSummaryProvider { c, mode -> mode.getSummary(c) }
-                    setVisibleProvider { _, mode -> mode != SmartspaceMode.GOOGLE_SMARTSPACE } // Discontinued
+                    setVisibleProvider { _, mode ->
+                        mode != SmartspaceMode.GOOGLE_SMARTSPACE && mode != SmartspaceMode.PIXELHOME_GLANCE
+                    }
                     setOnPreferenceChangeListener { value ->
                         val ctx = requireContext()
                         val oldMode = LauncherPrefs.SMARTSPACE_MODE.get(ctx)

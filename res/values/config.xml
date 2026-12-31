@@ -207,7 +207,6 @@
     <!--  Used for custom widgets  -->
     <array name="custom_widget_providers">
         <item>app.pixelhome.widget.smartspace.PixelHomeClockWidgetPlugin</item>
-        <item>app.pixelhome.widget.smartspace.GlanceWidgetPlugin</item>
     </array>
 
     <!-- Embed parameters -->

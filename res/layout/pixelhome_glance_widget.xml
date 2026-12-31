@@ -18,10 +18,10 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:fontFamily="@font/pixelhome_gantari_medium"
             android:format12Hour="EEEE d MMM"
             android:format24Hour="EEEE d MMM"
             android:includeFontPadding="false"
+            android:letterSpacing="0.01"
             android:maxLines="1"
             android:textSize="@dimen/glance_date_size" />
 
@@ -34,7 +34,7 @@
 
             <View
                 android:id="@+id/glance_divider"
-                android:layout_width="1.5dp"
+                android:layout_width="1dp"
                 android:layout_height="@dimen/glance_divider_height"
                 android:layout_marginHorizontal="@dimen/glance_padding" />
 
@@ -55,8 +55,9 @@
                     android:id="@+id/glance_temperature"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/pixelhome_gantari_medium"
+                    android:alpha="0.85"
                     android:includeFontPadding="false"
+                    android:letterSpacing="0.01"
                     android:maxLines="1"
                     android:textSize="@dimen/glance_temperature_size" />
             </LinearLayout>

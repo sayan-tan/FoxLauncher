@@ -26,6 +26,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.view.children
 import androidx.core.view.isInvisible
 import app.pixelhome.settings.SettingsGlanceFragment
+import app.pixelhome.theme.FontOverride
 import app.pixelhome.widget.smartspace.glance.GlanceCard
 import app.pixelhome.widget.smartspace.glance.SmartspaceProvider
 import com.android.launcher3.LauncherPrefChangeListener
@@ -249,10 +250,13 @@ class GlanceView(context: Context, attrs: AttributeSet?) : FrameLayout(context, 
         invalidate() // Drawn by dispatchDraw, not as a background
         // Shadow under light text, fading out as the card gets opaque: full at 0%, none from 50%
         shadowStrength = if (light) 0f else (50 - alpha).coerceAtLeast(0) / 50f
+        FontOverride.applyTypeface(date)
+        FontOverride.applyTypeface(temperature)
         date.setTextColor(textColor)
         date.applyShadow(large = true)
+        weatherIcon.imageTintList = ColorStateList.valueOf(textColor)
         temperature.applyShadow()
-        divider.setBackgroundColor(ColorUtils.setAlphaComponent(textColor, 0x40))
+        divider.setBackgroundColor(ColorUtils.setAlphaComponent(textColor, 0x33))
         temperature.setTextColor(color(if (light) android.R.color.system_accent1_700 else android.R.color.system_accent1_100,
             if (light) 0xFF8C3A3F.toInt() else 0xFFFFDAD9.toInt()))
     }
@@ -279,9 +283,10 @@ class GlanceView(context: Context, attrs: AttributeSet?) : FrameLayout(context, 
 
     private fun chipView(card: GlanceCard, text: CharSequence): TextView {
         val chip = LayoutInflater.from(context).inflate(R.layout.pixelhome_glance_chip, chips, false) as TextView
+        FontOverride.applyTypeface(chip)
         chip.showCard(card, text, textColor)
         chip.applyShadow()
-        chip.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(textColor, 0x1A))
+        chip.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(textColor, 0x14))
         if (card.icon == null) chip.setPaddingRelative(chip.paddingEnd, 0, chip.paddingEnd, 0)
         return chip
     }

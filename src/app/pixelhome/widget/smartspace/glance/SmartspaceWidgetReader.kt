@@ -174,7 +174,8 @@ class SmartspaceWidgetReader(context: Context) :
         val rows = lists.flatMap { list -> (0 until list.childCount).map(list::getChildAt) }
             .filter { row -> alerts || (row as? ViewGroup)?.descendants?.any { it.contentDescription == EVENT_ICON_LABEL } == true }
             .mapNotNull(::rowCard)
-        return listOfNotNull(card, weather ?: missingWeather()) + rows
+        // Weather is provided exclusively by OpenMeteoWeatherProvider; keep Google for events, flights, and alerts.
+        return listOfNotNull(card) + rows
     }
 
     /**
