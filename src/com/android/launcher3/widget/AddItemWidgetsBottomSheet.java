@@ -20,15 +20,23 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Insets;
 import android.graphics.Rect;
+import android.graphics.drawable.PaintDrawable;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.view.Window;
 import android.view.WindowInsets;
+import android.view.WindowManager;
 import android.widget.ScrollView;
 
+import androidx.annotation.Nullable;
+
+import app.pixelhome.graphics.WorkspaceBlurUtils;
+
 import com.android.launcher3.DeviceProfile;
+import com.android.launcher3.Flags;
 import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.dragndrop.AddItemActivity;
@@ -46,6 +54,8 @@ public class AddItemWidgetsBottomSheet extends AbstractSlideInView<AddItemActivi
     private ScrollView mWidgetPreviewScrollView;
 
     private int mContentHorizontalMarginInPx;
+    @Nullable private WorkspaceBlurUtils.PixelHomeLayerDrawable mSheetBackground = null;
+    private boolean mHasAppliedWindowBlur = false;
 
     public AddItemWidgetsBottomSheet(Context context, AttributeSet attrs) {
         this(context, attrs, 0);
@@ -124,6 +134,79 @@ public class AddItemWidgetsBottomSheet extends AbstractSlideInView<AddItemActivi
         super.onFinishInflate();
         mContent = findViewById(R.id.add_item_bottom_sheet_content);
         mWidgetPreviewScrollView = findViewById(R.id.widget_preview_scroll_view);
+        setupSheetBackground();
+    }
+
+    private void setupSheetBackground() {
+        if (mContent == null) return;
+        var drawerBlur = WorkspaceBlurUtils.getDrawerBlur();
+        float radius = getResources().getDimension(R.dimen.dialogCornerRadius);
+        mSheetBackground = new WorkspaceBlurUtils.PixelHomeLayerDrawable(new PaintDrawable());
+        PaintDrawable tint = mSheetBackground.getTopLayer();
+        tint.getPaint().setColor(
+                getResources().getColor(drawerBlur.getColor(), getContext().getTheme()));
+        tint.setCornerRadii(new float[]{radius, radius, radius, radius, 0, 0, 0, 0});
+        mContent.setBackground(mSheetBackground);
+    }
+
+    private void updateSheetBlurLayer() {
+        if (mSheetBackground == null || mContent == null) return;
+        var drawerBlur = WorkspaceBlurUtils.getDrawerBlur();
+        float radius = getResources().getDimension(R.dimen.dialogCornerRadius);
+        if (drawerBlur.getSheetOnly() && Flags.allAppsBlur()
+                && drawerBlur.withBlurDrawable(mContent, (blurDrawable, isNew, isChanged) ->
+                        mSheetBackground.setBottomLayer(blurDrawable, drawable -> {
+                            drawable.setCornerRadius(radius, radius, 0, 0);
+                            drawable.setBlurRadius(drawerBlur.getRadius());
+                        }))) {
+            return;
+        }
+        mSheetBackground.setBottomLayer(null, null);
+    }
+
+    private void updateWindowBlur(float translationShift) {
+        if (!Utilities.ATLEAST_S || !Flags.allAppsBlur()) return;
+        var drawerBlur = WorkspaceBlurUtils.getDrawerBlur();
+        if (drawerBlur.getSheetOnly()) return;
+        Window window = mActivityContext.getWindow();
+        if (window == null) return;
+        float openProgress = 1f - Math.max(0f, Math.min(1f, translationShift));
+        int blurValue = (int) (openProgress * drawerBlur.getRadius());
+        try {
+            drawerBlur.withBlurDrawable(window, (blurDrawable, isNew, isChanged) -> {
+                blurDrawable.setBlurRadius(blurValue);
+                if (isChanged) window.setBackgroundDrawable(blurDrawable);
+            });
+            window.setFlags(
+                    blurValue > 0 ? WindowManager.LayoutParams.FLAG_BLUR_BEHIND : 0,
+                    WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+            mHasAppliedWindowBlur = blurValue > 0;
+        } catch (IllegalArgumentException ignored) {
+            // Not yet attached to window manager
+        }
+    }
+
+    @Override
+    protected void setTranslationShift(float translationShift) {
+        super.setTranslationShift(translationShift);
+        updateWindowBlur(translationShift);
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        updateSheetBlurLayer();
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (mSheetBackground != null) {
+            mSheetBackground.setBottomLayer(null, null);
+        }
+        if (mHasAppliedWindowBlur) {
+            updateWindowBlur(1f);
+        }
     }
 
     private void animateOpen() {

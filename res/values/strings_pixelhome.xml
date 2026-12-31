@@ -55,6 +55,11 @@
     <string name="pref_label_custom">Custom</string>
 
     <string name="pref_label_visibility_title">Labels visibility</string>
+    <string name="pref_label_color_title">Label color</string>
+    <string name="label_color_white">White</string>
+    <string name="label_color_black">Black</string>
+    <string name="label_color_custom">Custom</string>
+    <string name="pref_label_color_picker_title">Custom label color</string>
     <string name="label_visibility_never">Never</string>
     <string name="label_visibility_drawer_only">Drawer only</string>
     <string name="label_visibility_home_only">Home only</string>
@@ -78,6 +83,7 @@
     <string name="icon_shape_riceballs">RiceBalls</string>
 
     <string name="pref_drawer_type_title">Drawer type</string>
+    <string name="pref_drawer_blur_radius_title">Blur strength</string>
     <string name="drawer_type_frosted">Frosted</string>
     <string name="drawer_type_mica">MICA</string>
     <string name="drawer_type_translucent">Translucent</string>
@@ -140,6 +146,7 @@
     <string name="pref_smartspace_summary_glance">Shows the date, the weather and more</string>
     <string name="pref_smartspace_summary_disabled">No widget on the first screen</string>
     <string name="pref_clock_open_app_title">Tap to open clock</string>
+    <string name="pref_clock_color_title">Text color</string>
 
     <!-- At a Glance widget -->
     <string name="glance_widget_label">At a Glance</string>

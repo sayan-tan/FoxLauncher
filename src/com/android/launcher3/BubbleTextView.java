@@ -357,6 +357,7 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
         setEllipsize(TruncateAt.END);
         setAccessibilityDelegate(mActivity.getAccessibilityDelegate());
         setTextAlpha(1f);
+        app.pixelhome.settings.prefs.LabelColors.apply(this);
     }
 
     @Override
@@ -640,6 +641,7 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
                 setText(label);
             }
         }
+        app.pixelhome.settings.prefs.LabelColors.apply(this);
         if (info.contentDescription != null) {
             setContentDescription(info.isDisabled()
                     ? getContext().getString(R.string.disabled_app_label, info.contentDescription)

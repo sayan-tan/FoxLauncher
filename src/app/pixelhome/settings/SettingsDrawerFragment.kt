@@ -18,6 +18,7 @@ public final class SettingsDrawerFragment: AbstractSettingsFragment() {
 
     companion object {
         const val DRAWER_TYPE: String = "pref_drawer_type"
+        const val DRAWER_BLUR_RADIUS: String = "pref_drawer_blur_radius"
         const val BLUR_WARNING: String = "pref_blur_warning"
         const val GRID_SIZE_WIDTH_DRAWER_OVERRIDE_SWITCH: String = "pref_grid_size_width_drawer_override_switch"
         const val GRID_SIZE_WIDTH_DRAWER_OVERRIDE: String = "pref_grid_size_width_drawer_override"
@@ -31,8 +32,10 @@ public final class SettingsDrawerFragment: AbstractSettingsFragment() {
     override fun getPreferenceTitle(): Int? = R.string.pref_category_drawer_title
 
     private fun updateBlurWarningVisibility(selectedType: WorkspaceBlurUtils.DrawerBlurType) {
+        val blurOn = selectedType.radius > 0
         findPreference<Preference>(BLUR_WARNING)?.isVisible =
-            selectedType.radius > 0 && !WorkspaceBlurUtils.isBlurSupported
+            blurOn && !WorkspaceBlurUtils.isBlurSupported
+        findPreference<Preference>(DRAWER_BLUR_RADIUS)?.isVisible = blurOn
     }
 
     private fun updateDrawerGridWidthOverrideVisibility(enabled: Boolean) {
@@ -102,6 +105,11 @@ public final class SettingsDrawerFragment: AbstractSettingsFragment() {
                 val isTablet = InvariantDeviceProfile.INSTANCE.get(requireContext()).deviceType == InvariantDeviceProfile.TYPE_TABLET
                 preference.setDefaultValue(LauncherPrefs.defaultGridWidth(isTablet))
                 preference.min = if (LauncherPrefs.DRAWER_GRID_WIDTH_OVERRIDE.get(requireContext()) == 0) 0 else 3
+                return true
+            }
+            DRAWER_BLUR_RADIUS -> {
+                preference as CustomSeekBarPreference
+                preference.setDefaultValue(LauncherPrefs.DRAWER_BLUR_RADIUS.defaultValue)
                 return true
             }
             DRAWER_PADDING -> {

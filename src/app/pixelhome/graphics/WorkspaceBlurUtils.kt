@@ -13,6 +13,7 @@ import android.view.Window
 import androidx.core.util.Consumer
 import app.pixelhome.util.function.TriConsumer
 import com.android.internal.graphics.drawable.BackgroundBlurDrawable
+import com.android.launcher3.Flags
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
@@ -47,12 +48,58 @@ class WorkspaceBlurUtils {
         }
 
         @JvmStatic var blurType: DrawerBlurType = DrawerBlurType.GLASS
+        @JvmStatic var blurRadius: Int = 100
 
         /**
          * Returns configured blur type for app drawer.
          */
         @JvmStatic fun getDrawerBlur(): DrawerBlurType {
             return blurType;
+        }
+
+        /** Tint used by drawer-style sheets; widgets/popups consume this without changing drawer logic. */
+        @JvmStatic fun drawerSurfaceColor(view: View): Int {
+            return view.resources.getColor(getDrawerBlur().color, view.context.theme)
+        }
+
+        /**
+         * Applies drawer blur + tint to a non-drawer surface (widget children stay XML; popups call this).
+         * View-level blur so a small popup is not forced onto window-wide glass.
+         */
+        @JvmStatic @JvmOverloads
+        fun applyDrawerStyleSurface(view: View, topRadius: Float, bottomRadius: Float = topRadius) {
+            val drawerBlur = getDrawerBlur()
+            val sheetBackground = PixelHomeLayerDrawable(PaintDrawable())
+            val tint = sheetBackground.getTopLayer()
+            tint.paint.color = drawerSurfaceColor(view)
+            tint.setCornerRadii(floatArrayOf(
+                topRadius, topRadius, topRadius, topRadius,
+                bottomRadius, bottomRadius, bottomRadius, bottomRadius
+            ))
+            view.background = sheetBackground
+            val applyBlur = Runnable {
+                if (Flags.allAppsBlur() && drawerBlur.radius > 0
+                    && drawerBlur.withBlurDrawable(view) { blurDrawable, _, _ ->
+                        sheetBackground.setBottomLayer(blurDrawable) { d ->
+                            d.setCornerRadius(topRadius, topRadius, bottomRadius, bottomRadius)
+                            d.setBlurRadius(drawerBlur.radius)
+                        }
+                    }) {
+                    return@Runnable
+                }
+                sheetBackground.setBottomLayer(null, null)
+            }
+            if (view.isAttachedToWindow) {
+                applyBlur.run()
+            } else {
+                view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                    override fun onViewAttachedToWindow(v: View) {
+                        v.removeOnAttachStateChangeListener(this)
+                        applyBlur.run()
+                    }
+                    override fun onViewDetachedFromWindow(v: View) = Unit
+                })
+            }
         }
 
         @JvmStatic val isBlurSupportedOEM: Boolean by lazy {
@@ -77,7 +124,8 @@ class WorkspaceBlurUtils {
         }
     }
 
-    abstract class BlurType(val radius: Int, val blurWorkspace: Boolean) {
+    abstract class BlurType(private val defaultRadius: Int, val blurWorkspace: Boolean) {
+        open val radius: Int get() = defaultRadius
         init {BLUR_TYPES.add(this)}
         private var blurDrawableImpl : MutableMap<ViewRootImpl, BackgroundBlurDrawable> = ConcurrentHashMap()
         private var fallbackDrawableImpl : MutableMap<Int, PixelHomeLayerDrawable> = ConcurrentHashMap()
@@ -94,7 +142,8 @@ class WorkspaceBlurUtils {
         private val fallbackFactory = Function<Int, PixelHomeLayerDrawable> { PixelHomeLayerDrawable() }
         /** Set by [blurFactory], which only runs on a miss; read and cleared right after. */
         private var createdDrawable: BackgroundBlurDrawable? = null
-        private val viewRootProvider: View.() -> ViewRootImpl? = if (radius > 0) View::getViewRootImpl else {_: View -> null}
+        private val viewRootProvider: View.() -> ViewRootImpl? =
+            if (defaultRadius > 0) View::getViewRootImpl else { _: View -> null }
         fun invalidate() {
             blurDrawableImpl.clear()
             fallbackDrawableImpl.clear()
@@ -137,7 +186,16 @@ class WorkspaceBlurUtils {
 
     private class DetachedBlurType(radius: Int, blurWorkspace: Boolean): BlurType(radius, blurWorkspace)
 
-    sealed class DrawerBlurType(radius: Int, blurWorkspace: Boolean, val sheetOnly: Boolean, val color: Int, val scrimColor: Int) : BlurType(radius, blurWorkspace) {
+    sealed class DrawerBlurType(
+        private val typeRadius: Int,
+        blurWorkspace: Boolean,
+        val sheetOnly: Boolean,
+        val color: Int,
+        val scrimColor: Int
+    ) : BlurType(typeRadius, blurWorkspace) {
+        override val radius: Int
+            get() = if (typeRadius == 0) 0 else blurRadius
+
         object NONE : DrawerBlurType(0, false, false,
             R.color.drawer_sheet_color_none, R.color.drawer_scrim_color_none)
         object GLASS : DrawerBlurType(55, true, false,

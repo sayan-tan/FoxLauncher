@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.preference.PreferenceScreen
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <com.android.settingslib.widget.SegmentedButtonPreference
         android:key="pref_clock_alignment"
         android:persistent="false" />
+
+    <app.pixelhome.widget.radio.RadioGroupPreference
+        android:key="pref_clock_color"
+        android:title="@string/pref_clock_color_title"
+        app:showPreviewIcon="false" />
 
     <SwitchPreferenceCompat
         android:key="pref_clock_open_app"

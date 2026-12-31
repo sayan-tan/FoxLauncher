@@ -25,6 +25,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.drawable.PaintDrawable;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
@@ -37,9 +38,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.Px;
 
+import app.pixelhome.graphics.WorkspaceBlurUtils;
+
 import com.android.launcher3.BaseActivity;
 import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.DeviceProfile.OnDeviceProfileChangeListener;
+import com.android.launcher3.Flags;
 import com.android.launcher3.Insettable;
 import com.android.launcher3.Launcher;
 import com.android.launcher3.PendingAddItemInfo;
@@ -79,6 +83,8 @@ public abstract class BaseWidgetSheet extends AbstractSlideInView<BaseActivity>
 
     @Nullable private WidgetCell mWidgetCellWithAddButton = null;
     @Nullable private WidgetItem mLastSelectedWidgetItem = null;
+    @Nullable private WorkspaceBlurUtils.PixelHomeLayerDrawable mSheetBackground = null;
+    private boolean mHasAppliedWindowBlur = false;
 
     public BaseWidgetSheet(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
@@ -98,12 +104,53 @@ public abstract class BaseWidgetSheet extends AbstractSlideInView<BaseActivity>
     }
 
     protected int getScrimColor(Context context) {
-        return context.getResources().getColor(R.color.widgets_picker_scrim);
+        return context.getResources().getColor(
+                WorkspaceBlurUtils.getDrawerBlur().getScrimColor(), context.getTheme());
+    }
+
+    /**
+     * Applies the app drawer's configured blur/tint style to {@link #mContent}.
+     */
+    protected void setupSheetBackground() {
+        if (mContent == null) return;
+        var drawerBlur = WorkspaceBlurUtils.getDrawerBlur();
+        float radius = getResources().getDimension(R.dimen.dialogCornerRadius);
+        mSheetBackground = new WorkspaceBlurUtils.PixelHomeLayerDrawable(new PaintDrawable());
+        PaintDrawable tint = mSheetBackground.getTopLayer();
+        tint.getPaint().setColor(getResources().getColor(drawerBlur.getColor(), getContext().getTheme()));
+        tint.setCornerRadii(new float[]{radius, radius, radius, radius, 0, 0, 0, 0});
+        mContent.setBackground(mSheetBackground);
+    }
+
+    private void updateSheetBlurLayer() {
+        if (mSheetBackground == null || mContent == null) return;
+        var drawerBlur = WorkspaceBlurUtils.getDrawerBlur();
+        float radius = getResources().getDimension(R.dimen.dialogCornerRadius);
+        if (drawerBlur.getSheetOnly() && Flags.allAppsBlur()
+                && drawerBlur.withBlurDrawable(mContent, (blurDrawable, isNew, isChanged) ->
+                        mSheetBackground.setBottomLayer(blurDrawable, drawable -> {
+                            drawable.setCornerRadius(radius, radius, 0, 0);
+                            drawable.setBlurRadius(drawerBlur.getRadius());
+                        }))) {
+            return;
+        }
+        mSheetBackground.setBottomLayer(null, null);
+    }
+
+    private void updateWindowBlur(float translationShift) {
+        if (Utilities.ATLEAST_S
+                && !WorkspaceBlurUtils.getDrawerBlur().getSheetOnly()
+                && mActivityContext instanceof Launcher launcher) {
+            float clamped = Math.max(0f, Math.min(1f, translationShift));
+            launcher.getAllAppsController().tryBlurWindow(clamped);
+            mHasAppliedWindowBlur = clamped < 1f;
+        }
     }
 
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        updateSheetBlurLayer();
         WindowInsets windowInsets = WindowManagerProxy.INSTANCE.get(getContext())
                 .normalizeWindowInsets(getContext(), getRootWindowInsets(), new Rect());
         mNavBarScrimHeight = getNavBarScrimHeight(windowInsets);
@@ -114,6 +161,12 @@ public abstract class BaseWidgetSheet extends AbstractSlideInView<BaseActivity>
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
+        if (mSheetBackground != null) {
+            mSheetBackground.setBottomLayer(null, null);
+        }
+        if (mHasAppliedWindowBlur) {
+            updateWindowBlur(1f);
+        }
         mActivityContext.getWidgetPickerDataProvider().setChangeListener(null);
         mActivityContext.removeOnDeviceProfileChangeListener(this);
     }
@@ -416,6 +469,7 @@ public abstract class BaseWidgetSheet extends AbstractSlideInView<BaseActivity>
     @Override
     protected void setTranslationShift(float translationShift) {
         super.setTranslationShift(translationShift);
+        updateWindowBlur(translationShift);
         if (mActivityContext instanceof Launcher ls) {
             ls.onWidgetsTransition(1 - translationShift);
         }

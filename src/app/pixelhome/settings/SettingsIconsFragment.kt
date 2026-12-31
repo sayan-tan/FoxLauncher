@@ -6,6 +6,9 @@ import app.pixelhome.settings.common.AbstractSettingsFragment
 import app.pixelhome.settings.icons.CustomIconShape
 import app.pixelhome.settings.prefs.AdaptiveIcons
 import app.pixelhome.util.isResourceHackSupported
+import android.view.View
+import app.pixelhome.settings.prefs.LabelColor
+import app.pixelhome.settings.prefs.LabelColors
 import app.pixelhome.settings.prefs.LabelVisibility
 import app.pixelhome.widget.radio.RadioGroupPreference
 import com.android.launcher3.BuildConfig
@@ -25,6 +28,8 @@ public final class SettingsIconsFragment: AbstractSettingsFragment() {
         const val ICON_SHAPE_KEY: String = "pref_icon_shape"
         const val NOTIFICATION_BADGE_COUNT_KEY: String = "pref_notification_badge_count"
         const val LABEL_VISIBILITY_KEY: String = "pref_label_visibility_mode"
+        const val LABEL_COLOR_KEY: String = "pref_label_color"
+        const val LABEL_COLOR_CUSTOM_KEY: String = "pref_label_color_custom"
         const val ADAPTIVE_ICONS_KEY: String = "pref_adaptive_icons"
     }
 
@@ -53,6 +58,26 @@ public final class SettingsIconsFragment: AbstractSettingsFragment() {
                 preference.asEnum(LabelVisibility::class.java).apply {
                     setDefaultValue(LauncherPrefs.LABEL_VISIBILITY.defaultValue)
                     setTextProvider { ctx, mode -> ctx.getString(mode.title) }
+                }
+                return true
+            }
+            LABEL_COLOR_KEY -> {
+                preference as RadioGroupPreference
+                preference.asEnum(LabelColor::class.java).apply {
+                    setDefaultValue(LauncherPrefs.LABEL_COLOR.defaultValue)
+                    setTextProvider { ctx, mode -> ctx.getString(mode.title) }
+                    setExtraActionProvider { ctx, mode ->
+                        if (mode != LabelColor.CUSTOM) null
+                        else View.OnClickListener {
+                            val prefs = LauncherPrefs.get(ctx)
+                            LabelColors.showPicker(ctx, prefs.get(LauncherPrefs.LABEL_COLOR_CUSTOM)) { color ->
+                                prefs.put(
+                                    LauncherPrefs.LABEL_COLOR_CUSTOM to color,
+                                    LauncherPrefs.LABEL_COLOR to LabelColor.CUSTOM,
+                                )
+                            }
+                        }
+                    }
                 }
                 return true
             }
