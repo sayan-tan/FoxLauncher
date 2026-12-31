@@ -52,7 +52,7 @@ class WorkspaceBlurUtils {
 
         @JvmStatic var blurType: DrawerBlurType = DrawerBlurType.GLASS
         @JvmStatic var blurRadius: Int = 100
-        @JvmStatic var materialYouTint: Boolean = false
+        @JvmStatic var materialYouTint: Boolean = true
 
         /**
          * Returns configured blur type for app drawer.
@@ -67,9 +67,10 @@ class WorkspaceBlurUtils {
             if (!materialYouTint) return base
             val isNight = (view.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                 Configuration.UI_MODE_NIGHT_YES
-            val accentRes = if (isNight) android.R.color.system_accent1_600 else android.R.color.system_accent1_300
+            val accentRes = if (isNight) android.R.color.system_accent1_700 else android.R.color.system_accent1_200
             val accent = view.resources.getColor(accentRes, view.context.theme)
-            return ColorUtils.setAlphaComponent(ColorUtils.blendARGB(base, accent, 0.22f), Color.alpha(base))
+            // Keep Material You tint subtler than stock Pixel Launcher's heavy wash.
+            return ColorUtils.setAlphaComponent(ColorUtils.blendARGB(base, accent, 0.12f), Color.alpha(base))
         }
 
         /**
@@ -88,13 +89,15 @@ class WorkspaceBlurUtils {
             ))
             view.background = sheetBackground
             val applyBlur = Runnable {
-                if (Flags.allAppsBlur() && drawerBlur.radius > 0
-                    && drawerBlur.withBlurDrawable(view) { blurDrawable, _, _ ->
-                        sheetBackground.setBottomLayer(blurDrawable) { d ->
-                            d.setCornerRadius(topRadius, topRadius, bottomRadius, bottomRadius)
-                            d.setBlurRadius(drawerBlur.radius)
-                        }
-                    }) {
+                val viewRoot = if (isBlurSupportedSDK) view.viewRootImpl else null
+                if (Flags.allAppsBlur() && drawerBlur.radius > 0 && viewRoot != null) {
+                    // Dedicated drawable per view: sharing BlurType's per-ViewRootImpl drawable
+                    // across popup containers and window blur causes SurfaceFlinger flicker.
+                    val blurDrawable = viewRoot.createBackgroundBlurDrawable()
+                    sheetBackground.setBottomLayer(blurDrawable) { d ->
+                        d.setCornerRadius(topRadius, topRadius, bottomRadius, bottomRadius)
+                        d.setBlurRadius(drawerBlur.radius)
+                    }
                     return@Runnable
                 }
                 sheetBackground.setBottomLayer(null, null)

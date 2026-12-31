@@ -503,7 +503,7 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
             WorkspaceBlurUtils.invalidate()
         }
         @JvmField
-        val MATERIAL_YOU_TINT = backedUpItem(SettingsRootFragment.MATERIAL_YOU_TINT, false).listen { value ->
+        val MATERIAL_YOU_TINT = backedUpItem(SettingsRootFragment.MATERIAL_YOU_TINT, true).listen { value ->
             WorkspaceBlurUtils.materialYouTint = value
         }
 

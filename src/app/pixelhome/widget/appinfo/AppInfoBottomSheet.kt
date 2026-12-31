@@ -24,6 +24,7 @@ import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.model.data.WorkspaceItemInfo
 import com.android.launcher3.util.PackageManagerHelper
 import com.android.launcher3.views.AbstractSlideInView
+import app.pixelhome.graphics.WorkspaceBlurUtils
 import app.pixelhome.settings.hiddenapps.AppLock
 
 /**
@@ -40,9 +41,8 @@ class AppInfoBottomSheet @JvmOverloads constructor(context: Context?, attrs: Att
     override fun onFinishInflate() {
         super.onFinishInflate()
         mContent = findViewById<ViewGroup?>(R.id.app_info_bottom_sheet)
-        setContentBackgroundWithParent(
-            AppCompatResources.getDrawable(context,R.drawable.bg_rounded_corner_bottom_sheet)!!, mContent
-        )
+        val radius = resources.getDimension(R.dimen.dialogCornerRadius)
+        WorkspaceBlurUtils.applyDrawerStyleSurface(mContent, radius, 0f)
     }
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
@@ -54,7 +54,8 @@ class AppInfoBottomSheet @JvmOverloads constructor(context: Context?, attrs: Att
         setTranslationShift(mTranslationShift)
     }
 
-    override fun getScrimColor(context: Context): Int = context.resources.getColor(R.color.widgets_picker_scrim)
+    override fun getScrimColor(context: Context): Int =
+        context.resources.getColor(WorkspaceBlurUtils.getDrawerBlur().scrimColor, context.theme)
 
     fun populateAndShow(itemInfo: ItemInfo) {
         mItemInfo = itemInfo

@@ -45,7 +45,7 @@
             android:title="@string/pref_material_you_tint_title"
             android:summary="@string/pref_material_you_tint_summary"
             android:persistent="true"
-            android:defaultValue="false" />
+            android:defaultValue="true" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_root_section_workspace">
