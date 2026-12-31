@@ -299,13 +299,14 @@ class ModelCallbacks(private var launcher: Launcher) : BgDataModel.Callbacks {
         android.util.Log.d(TAG, "bindSmartspaceWidget: mode=$mode spanX=$spanX " +
             "cols=${idp.numColumns} searchCols=${idp.numSearchContainerColumns}")
 
-        // Discontinued: its widget goes and At a Glance takes over, bound on the reload the mode change triggers
-        if (mode == SmartspaceMode.GOOGLE_SMARTSPACE) {
-            findExistingSmartspaceView(cl, arrayOf(GOOGLE_SMARTSPACE_CN))?.let(launcher.workspace::removeWorkspaceItem)
-            findExistingSmartspaceInBgModel(firstScreenId, arrayOf(GOOGLE_SMARTSPACE_CN))?.let {
-                launcher.modelWriter.deleteWidgetInfo(it, launcher.appWidgetHolder, "smartspace discontinued")
+        // Discontinued: separate Glance/Google widgets migrate to the unified Clock + At a Glance widget
+        if (mode == SmartspaceMode.GOOGLE_SMARTSPACE || mode == SmartspaceMode.PIXELHOME_GLANCE) {
+            val discontinuedCns = arrayOf(GOOGLE_SMARTSPACE_CN, PIXELHOME_GLANCE_CN)
+            findExistingSmartspaceView(cl, discontinuedCns)?.let(launcher.workspace::removeWorkspaceItem)
+            findExistingSmartspaceInBgModel(firstScreenId, discontinuedCns)?.let {
+                launcher.modelWriter.deleteWidgetInfo(it, launcher.appWidgetHolder, "smartspace migrated to clock")
             }
-            LauncherPrefs.get(launcher).put(LauncherPrefs.SMARTSPACE_MODE, SmartspaceMode.PIXELHOME_GLANCE)
+            LauncherPrefs.get(launcher).put(LauncherPrefs.SMARTSPACE_MODE, SmartspaceMode.PIXELHOME_CLOCK)
             return
         }
 

@@ -31,6 +31,44 @@
         app:showTicks="true" />
 
     <SwitchPreferenceCompat
+        android:key="pref_glance_weather"
+        android:title="@string/pref_glance_weather_title"
+        android:summary="@string/pref_glance_weather_summary"
+        android:defaultValue="true">
+        <extra android:name="content" android:value="true" />
+    </SwitchPreferenceCompat>
+
+    <Preference
+        android:key="pref_glance_weather_city"
+        android:title="@string/pref_glance_weather_city_title"
+        android:dependency="pref_glance_weather"
+        android:persistent="false">
+        <extra android:name="content" android:value="true" />
+    </Preference>
+
+    <Preference
+        android:key="pref_glance_weather_unit"
+        android:title="@string/pref_glance_weather_unit_title"
+        android:dependency="pref_glance_weather"
+        android:persistent="false">
+        <extra android:name="content" android:value="true" />
+    </Preference>
+
+    <app.pixelhome.widget.CustomSeekBarPreference
+        android:key="pref_glance_weather_refresh"
+        android:title="@string/pref_glance_weather_refresh_title"
+        android:dependency="pref_glance_weather"
+        android:defaultValue="60"
+        android:min="15"
+        android:max="180"
+        app:units=" min"
+        app:tickInterval="15"
+        app:showIncrementButtons="true"
+        app:showTicks="true">
+        <extra android:name="content" android:value="true" />
+    </app.pixelhome.widget.CustomSeekBarPreference>
+
+    <SwitchPreferenceCompat
         android:key="pref_glance_google"
         android:title="@string/pref_glance_google_title"
         android:summary="@string/pref_glance_google_summary"

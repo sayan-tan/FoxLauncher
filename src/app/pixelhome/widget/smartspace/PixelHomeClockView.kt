@@ -2,6 +2,7 @@ package app.pixelhome.widget.smartspace
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.provider.AlarmClock
 import android.text.StaticLayout
@@ -9,10 +10,14 @@ import android.text.TextPaint
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextClock
 import android.widget.TextView
 import androidx.core.view.children
+import androidx.core.view.isVisible
+import app.pixelhome.theme.FontOverride
 import app.pixelhome.widget.smartspace.glance.GlanceCard
 import app.pixelhome.widget.smartspace.glance.SmartspaceProvider
 import com.android.launcher3.LauncherPrefChangeListener
@@ -22,8 +27,8 @@ import com.android.launcher3.Utilities
 import java.util.Locale
 
 /**
- * Simple digital clock + date widget for the first home screen.
- * Shows a large clock and a formatted date below it.
+ * Simple digital clock + date + At a Glance (weather, events, flights, battery, media, torch) widget
+ * for the first home screen.
  */
 class PixelHomeClockView @JvmOverloads constructor(
     context: Context,
@@ -33,6 +38,9 @@ class PixelHomeClockView @JvmOverloads constructor(
 
     private var dateText: TextClock? = null
     private var clockView: TextClock? = null
+    private var weatherContainer: View? = null
+    private var weatherIcon: ImageView? = null
+    private var weatherText: TextView? = null
     private var attached = false
     private var currentLocale: Locale? = null
     private var sidePadding = 0
@@ -46,10 +54,14 @@ class PixelHomeClockView @JvmOverloads constructor(
 
     override fun onFinishInflate() {
         super.onFinishInflate()
-        clockView = findViewById(R.id.pixelhome_clock)
-        dateText = findViewById(R.id.pixelhome_clock_date)
+        clockView = findViewById<TextClock>(R.id.pixelhome_clock)?.also { FontOverride.applyTypeface(it) }
+        dateText = findViewById<TextClock>(R.id.pixelhome_clock_date)?.also { FontOverride.applyTypeface(it) }
+        weatherContainer = findViewById(R.id.pixelhome_clock_weather)
+        weatherIcon = findViewById(R.id.pixelhome_clock_weather_icon)
+        weatherText = findViewById<TextView>(R.id.pixelhome_clock_weather_text)?.also { FontOverride.applyTypeface(it) }
         // The glance chip, without its chip: looks like the date
         glance = findViewById<TextView>(R.id.pixelhome_clock_glance)?.apply {
+            FontOverride.applyTypeface(this)
             background = null
             setPaddingRelative(0, 0, 0, 0)
             dateText?.let { setShadowLayer(it.shadowRadius, it.shadowDx, it.shadowDy, it.shadowColor); alpha = it.alpha }
@@ -116,9 +128,21 @@ class PixelHomeClockView @JvmOverloads constructor(
         if (listen) provider.addListener(cardsListener) else provider.removeListener(cardsListener)
     }
 
-    /** Like At a Glance's first chip, colored like the date. */
+    /** Like At a Glance's first chip + weather row, colored like the date. */
     private fun showGlance() {
-        glance?.showCard(if (listening) chipCards(context, cards).firstOrNull() else null, color = dateText?.currentTextColor ?: 0)
+        val color = dateText?.currentTextColor ?: 0
+        glance?.showCard(if (listening) chipCards(context, cards).firstOrNull() else null, color = color)
+        val weatherCard = if (listening) cards.firstOrNull { it.isWeather } else null
+        weatherContainer?.isVisible = weatherCard != null
+        if (weatherCard != null) {
+            weatherIcon?.setImageIcon(weatherCard.icon)
+            weatherIcon?.imageTintList = ColorStateList.valueOf(color)
+            weatherText?.text = weatherCard.title.ifEmpty { weatherCard.subtitle }
+            weatherText?.setTextColor(color)
+            weatherContainer?.setOnClickListener(weatherCard::launch)
+        } else {
+            weatherContainer?.setOnClickListener(null)
+        }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -172,6 +196,7 @@ class PixelHomeClockView @JvmOverloads constructor(
         }
         listOfNotNull(clockView, dateText).forEach { it.gravity = gravity or Gravity.TOP }
         glance?.let { (it.layoutParams as LayoutParams).gravity = gravity; it.requestLayout() }
+        weatherContainer?.let { (it.layoutParams as LayoutParams).gravity = gravity; it.requestLayout() }
         setPaddingRelative(sidePadding, 0, if (alignment == 0) 0 else sidePadding, 0)
 
         setListening(LauncherPrefs.CLOCK_GLANCE.get(context) && attached)
@@ -195,6 +220,8 @@ class PixelHomeClockView @JvmOverloads constructor(
     fun setTextColor(color: Int) {
         clockView?.setTextColor(color)
         dateText?.setTextColor(color)
+        weatherText?.setTextColor(color)
+        weatherIcon?.imageTintList = ColorStateList.valueOf(color)
         showGlance()
     }
 

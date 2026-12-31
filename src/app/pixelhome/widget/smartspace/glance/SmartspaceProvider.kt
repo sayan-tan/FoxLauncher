@@ -11,6 +11,7 @@ import com.android.launcher3.views.ActivityContext
 class SmartspaceProvider private constructor(private val context: Context) {
 
     private val dataSources = listOf(
+        OpenMeteoWeatherProvider(context),
         SmartspaceWidgetReader(context),
         BatteryStatusProvider(context),
         TorchProvider(context),
