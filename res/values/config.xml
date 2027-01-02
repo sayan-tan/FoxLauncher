@@ -208,6 +208,7 @@
     <array name="custom_widget_providers">
         <item>app.pixelhome.widget.smartspace.PixelHomeClockWidgetPlugin</item>
         <item>app.pixelhome.widget.quote.PixelHomeQuoteWidgetPlugin</item>
+        <item>app.pixelhome.widget.weather.PixelHomeWeatherWidgetPlugin</item>
     </array>
 
     <!-- Embed parameters -->

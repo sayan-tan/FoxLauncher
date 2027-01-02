@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        android:key="pref_weather_layout"
+        android:title="@string/pref_weather_layout_title"
+        android:entries="@array/pref_weather_layout_entries"
+        android:entryValues="@array/pref_weather_layout_values"
+        android:defaultValue="compact"
+        android:persistent="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <Preference
+        android:key="pref_weather_city"
+        android:title="@string/pref_glance_weather_city_title"
+        android:persistent="false" />
+
+    <Preference
+        android:key="pref_weather_unit"
+        android:title="@string/pref_glance_weather_unit_title"
+        android:persistent="false" />
+
+    <app.pixelhome.widget.CustomSeekBarPreference
+        android:key="pref_weather_refresh"
+        android:title="@string/pref_glance_weather_refresh_title"
+        android:defaultValue="60"
+        android:min="15"
+        android:max="180"
+        android:persistent="false"
+        app:units=" min"
+        app:tickInterval="15"
+        app:showIncrementButtons="true"
+        app:showTicks="true" />
+
+</androidx.preference.PreferenceScreen>
